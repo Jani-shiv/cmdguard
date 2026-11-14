@@ -6,15 +6,7 @@ Notes for whoever runs the repository.
 
 ### Replace the placeholder
 
-Several files contain `YOUR-GITHUB-USERNAME`. Replace it once with your real GitHub user or organisation name.
-
-```bash
-# Linux
-grep -rl "YOUR-GITHUB-USERNAME" --exclude-dir=.git . | xargs sed -i 's/YOUR-GITHUB-USERNAME/your-real-name/g'
-
-# macOS
-grep -rl "YOUR-GITHUB-USERNAME" --exclude-dir=.git . | xargs sed -i '' 's/YOUR-GITHUB-USERNAME/your-real-name/g'
-```
+The placeholder `YOUR-GITHUB-USERNAME` has been replaced with `Jani-shiv` in all files.
 
 Also check the copyright name in `LICENSE`.
 

@@ -35,7 +35,7 @@ Want another site? Add it to `content_scripts.matches` in `manifest.json` and op
 
 ## What it checks
 
-There are 71 rules in 9 categories. See [`rules/`](rules) for the full list.
+There are 95 rules in 11 categories. See [`rules/`](rules) for the full list.
 
 | Category | Examples |
 |---|---|
@@ -48,6 +48,8 @@ There are 71 rules in 9 categories. See [`rules/`](rules) for the full list.
 | `network` | reverse shells, base64 piped to a shell, `eval $(curl ...)`, `curl -k` |
 | `secrets` | passwords or tokens typed in a command, private keys |
 | `windows` | `Remove-Item -Recurse C:\`, `format C:`, `irm \| iex`, disabling Defender |
+| `ansible` | `shell: rm -rf /`, `become: yes`, `raw: dd if=/dev/zero`, `lineinfile: path=/etc/sudoers`, `copy: src=id_rsa` |
+| `powershell` | `ri -r C:\Windows`, `iex (New-Object Net.WebClient).DownloadString`, `Start-Process -Verb RunAs`, `Set-ItemProperty HKLM:\Software\Policies\Microsoft\Windows Defender` |
 
 Severity levels: **critical** (can destroy a system or give remote access), **high** (can destroy important data or seriously weaken security), **medium** (risky without care), **low** (bad practice). By default you see medium and above. Change this from the toolbar popup.
 
@@ -87,7 +89,7 @@ CmdGuard collects nothing. It requests only the `storage` permission (to remembe
 Adding a rule takes about ten minutes and needs no deep coding knowledge. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/RULES.md](docs/RULES.md). Good first contributions: a new rule for a tool you know well, a false-positive fix, or support for another site.
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/cmdguard.git
+git clone https://github.com/Jani-shiv/cmdguard.git
 cd cmdguard
 npm test          # runs all tests, including every rule's examples
 npm run build     # regenerates src/rules.bundle.js after you edit a rule
@@ -96,7 +98,7 @@ npm run build     # regenerates src/rules.bundle.js after you edit a rule
 ## Roadmap ideas
 
 - Warn when the user copies a risky block (not only when reading it)
-- More rule packs: Ansible, Helm, PowerShell, macOS, Postgres admin tasks
+- More rule packs: Helm, macOS, Postgres admin tasks
 - Rule translations for explanations (Hindi, Gujarati, Spanish and more)
 - Firefox build
 

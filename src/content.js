@@ -9,8 +9,7 @@
 (function () {
   'use strict';
 
-  // Replace YOUR-GITHUB-USERNAME with the real GitHub user or organisation.
-  const REPO_URL = 'https://github.com/YOUR-GITHUB-USERNAME/cmdguard';
+  const REPO_URL = 'https://github.com/Jani-shiv/cmdguard';
   const MAX_BLOCK_CHARS = 20000;
   const DEBOUNCE_MS = 300;
   const DEFAULTS = { enabled: true, minSeverity: 'medium' };

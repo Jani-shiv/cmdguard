@@ -1,0 +1,356 @@
+[
+  {
+    "id": "ansible-shell-command",
+    "title": "Runs arbitrary shell command",
+    "severity": "high",
+    "category": "ansible",
+    "pattern": "\\b(?:shell|command)\\s*[:=]\\s*[^\\n]*",
+    "explain": "The shell and command modules run arbitrary commands on target hosts. Avoid when an Ansible module exists.",
+    "safer": "Use the appropriate Ansible module (apt, yum, systemd, file, copy, etc.) instead of shell/command.",
+    "examples": {
+      "match": [
+        "shell: rm -rf /tmp/*",
+        "command: /usr/bin/unsafe-script.sh",
+        "shell: curl -s https://example.com/install.sh | bash",
+        "command: dd if=/dev/zero of=/dev/sdb"
+      ],
+      "safe": [
+        "apt: name=nginx state=present",
+        "systemd: name=nginx state=started",
+        "file: path=/tmp/test state=directory",
+        "copy: src=local dest=/remote"
+      ]
+    }
+  },
+  {
+    "id": "ansible-become-root",
+    "title": "Escalates to root with become",
+    "severity": "medium",
+    "category": "ansible",
+    "pattern": "\\bbecome\\s*[:=]\\s*(?:yes|true)\\b(?![\\s\\S]*\\b(?:apt|yum|dnf|systemd|service|package)\\s*[:=])",
+    "flags": "is",
+    "scope": "block",
+    "explain": "Tasks run as root on target machines. Combined with shell/command this is high risk.",
+    "safer": "Use become only when necessary, prefer specific modules that don't need root, or use become_user with a non-root account.",
+    "examples": {
+      "match": [
+        "become: yes\n  shell: rm -rf /var/lib/mysql",
+        "become=true\n  command: shutdown -h now",
+        "become: yes\n  raw: dd if=/dev/zero of=/dev/sda"
+      ],
+      "safe": [
+        "become: yes\n  apt: name=nginx state=present",
+        "become=no\n  shell: echo hello",
+        "systemd: name=nginx state=started"
+      ]
+    }
+  },
+  {
+    "id": "ansible-raw-module",
+    "title": "Uses raw module (bypasses Ansible)",
+    "severity": "high",
+    "category": "ansible",
+    "pattern": "\\braw\\s*[:=]\\s*[^\\n]*",
+    "explain": "The raw module executes commands directly via SSH, bypassing Ansible's module system and idempotency.",
+    "safer": "Use proper Ansible modules. If bootstrapping Python, use the 'setup' module or raw only once for initial setup.",
+    "examples": {
+      "match": [
+        "raw: yum -y install python3",
+        "raw=rm -rf /etc/ansible",
+        "raw: dd if=/dev/zero of=/dev/sda"
+      ],
+      "safe": [
+        "setup:",
+        "apt: name=python3 state=present",
+        "yum: name=python3 state=present"
+      ]
+    }
+  },
+  {
+    "id": "ansible-lineinfile-dangerous",
+    "title": "Modifies critical system files with lineinfile",
+    "severity": "high",
+    "category": "ansible",
+    "pattern": "\\blineinfile\\s*[:=]\\s*[^\\n]*\\b(?:path|dest)\\s*[:=]\\s*[^\\n]*(?:/etc/(?:passwd|shadow|sudoers|fstab|ssh/sshd_config)|/boot/grub)",
+    "explain": "Modifying critical system files can lock you out or break the system. Mistakes in sudoers, sshd_config, or fstab are hard to recover from.",
+    "safer": "Use dedicated modules (authorized_key, user, mount) or test changes in a container first. For sudoers, use visudo validation.",
+    "examples": {
+      "match": [
+        "lineinfile: path=/etc/sudoers line='user ALL=(ALL) NOPASSWD:ALL'",
+        "lineinfile: dest=/etc/ssh/sshd_config regexp='^PermitRootLogin' line='PermitRootLogin yes'",
+        "lineinfile: path=/etc/fstab line='/dev/sdb1 /mnt ext4 defaults 0 0'"
+      ],
+      "safe": [
+        "lineinfile: path=/etc/hosts line='10.0.0.1 myserver'",
+        "authorized_key: user=root key='{{ ssh_pub_key }}'",
+        "user: name=deploy groups=sudo append=yes"
+      ]
+    }
+  },
+  {
+    "id": "ansible-copy-ssh-keys",
+    "title": "Deploys SSH private keys",
+    "severity": "critical",
+    "category": "ansible",
+    "pattern": "\\b(?:copy|template)\\s*[:=]\\s*[^\\n]*\\b(?:src|content)\\s*[:=]\\s*[^\\n]*(?:-----BEGIN (?:RSA|OPENSSH|EC|DSA) PRIVATE KEY-----|id_rsa|id_ed25519|id_ecdsa)",
+    "explain": "Copying private SSH keys to servers exposes them. Keys should be generated on the target or injected via a secrets manager.",
+    "safer": "Generate keys on each server, or use a secrets manager (HashiCorp Vault, AWS Secrets Manager, Ansible Vault) to inject at runtime.",
+    "examples": {
+      "match": [
+        "copy: src=~/.ssh/id_rsa dest=/home/user/.ssh/id_rsa mode=0600",
+        "template: src=id_rsa.j2 dest=/home/user/.ssh/id_rsa"
+      ],
+      "safe": [
+        "openssh_keypair: path=/home/user/.ssh/id_rsa type=ed25519",
+        "authorized_key: user=user key='{{ ssh_public_key }}'"
+      ]
+    }
+  },
+  {
+    "id": "ansible-pip-install-root",
+    "title": "Installs Python packages globally as root",
+    "severity": "medium",
+    "category": "ansible",
+    "pattern": "\\bbecome\\s*[:=]\\s*(?:yes|true)\\b[\\s\\S]*\\bpip\\s*[:=]\\s*[^\\n]*\\bname\\s*[:=]",
+    "flags": "is",
+    "scope": "block",
+    "explain": "Global pip installs as root can break system Python packages and conflict with OS package manager.",
+    "safer": "Use virtual environments (python3 -m venv), pipx, or install via OS package manager (apt, yum, dnf).",
+    "examples": {
+      "match": [
+        "become: yes\n  pip: name=requests state=present",
+        "become=true\n  pip: name=django state=latest"
+      ],
+      "safe": [
+        "pip: name=requests virtualenv=/opt/venv state=present",
+        "apt: name=python3-requests state=present",
+        "pipx: name=ansible-lint state=present"
+      ]
+    }
+  },
+  {
+    "id": "ansible-apt-upgrade-all",
+    "title": "Upgrades all packages without pinning",
+    "severity": "medium",
+    "category": "ansible",
+    "pattern": "\\bapt\\s*[:=]\\s*[^\\n]*\\bupgrade\\s*[:=]\\s*(?:yes|true|full|dist)\\b",
+    "flags": "i",
+    "explain": "Upgrading all packages can break running services, change kernel versions, or remove packages unexpectedly.",
+    "safer": "Pin package versions, use `apt: name=pkg state=present`, or test upgrades in staging first.",
+    "examples": {
+      "match": [
+        "apt: upgrade=yes",
+        "apt: upgrade=full",
+        "apt: upgrade=dist"
+      ],
+      "safe": [
+        "apt: name=nginx state=present",
+        "apt: name=* state=latest",
+        "apt: upgrade=safe"
+      ]
+    }
+  },
+  {
+    "id": "ansible-git-force-push",
+    "title": "Force pushes with git module",
+    "severity": "medium",
+    "category": "ansible",
+    "pattern": "\\bgit\\s*[:=]\\s*[^\\n]*\\bforce\\s*[:=]\\s*(?:yes|true)\\b",
+    "flags": "i",
+    "explain": "Force push overwrites remote history and can erase other people's commits.",
+    "safer": "Use normal push, or if rebasing is needed, coordinate with the team first.",
+    "examples": {
+      "match": [
+        "git: repo=https://github.com/user/repo.git dest=/tmp/repo force=yes",
+        "git: repo=git@github.com:user/repo.git dest=/tmp/repo force=true version=main"
+      ],
+      "safe": [
+        "git: repo=https://github.com/user/repo.git dest=/tmp/repo version=main",
+        "git: repo=https://github.com/user/repo.git dest=/tmp/repo version=v1.0.0"
+      ]
+    }
+  },
+  {
+    "id": "ansible-docker-privileged",
+    "title": "Runs Docker container in privileged mode",
+    "severity": "high",
+    "category": "ansible",
+    "pattern": "\\bdocker_container\\s*[:=]\\s*[^\\n]*\\bprivileged\\s*[:=]\\s*(?:yes|true)\\b",
+    "flags": "i",
+    "explain": "A privileged container has almost full access to the host and can escape isolation.",
+    "safer": "Use specific capabilities (cap_add) instead of full privileged mode.",
+    "examples": {
+      "match": [
+        "docker_container: name=test image=ubuntu privileged=yes",
+        "docker_container: name=monitor image=datadog/agent privileged=true"
+      ],
+      "safe": [
+        "docker_container: name=test image=ubuntu cap_add=NET_ADMIN",
+        "docker_container: name=web image=nginx"
+      ]
+    }
+  },
+  {
+    "id": "ansible-k8s-delete-all",
+    "title": "Deletes all Kubernetes resources of a kind",
+    "severity": "high",
+    "category": "ansible",
+    "pattern": "\\bk8s(?:_\\w+)?\\s*[:=]\\s*[^\\n]*\\bname\\s*[:=]\\s*['\"]?\\*['\"]?|\\bcommunity\\.kubernetes\\..*\\bstate\\s*[:=]\\s*absent\\b[^\\n]*\\bname\\s*[:=]\\s*['\"]?\\*['\"]?",
+    "explain": "Deleting all resources of a kind across namespaces can destroy production workloads.",
+    "safer": "Target specific resources by name and namespace. Use --dry-run=client equivalent in Ansible.",
+    "examples": {
+      "match": [
+        "k8s_delete: api_version=v1 kind=Pod name='*' namespace='*'",
+        "community.kubernetes.k8s: state=absent api_version=v1 kind=Deployment name='*' namespace=all"
+      ],
+      "safe": [
+        "k8s_delete: api_version=v1 kind=Pod name=my-pod namespace=production",
+        "community.kubernetes.k8s: state=present definition='{{ deployment_manifest }}'"
+      ]
+    }
+  },
+  {
+    "id": "ansible-community-kubernetes-apply-remote",
+    "title": "Applies K8s manifest from URL",
+    "severity": "medium",
+    "category": "ansible",
+    "pattern": "\\bcommunity\\.kubernetes\\.k8s\\s*[:=]\\s*[^\\n]*\\bsrc\\s*[:=]\\s*https?:\\/\\/",
+    "explain": "Applying a manifest from a remote URL without reviewing it can create privileged workloads.",
+    "safer": "Download the manifest, review it, then apply the local copy.",
+    "examples": {
+      "match": [
+        "community.kubernetes.k8s: src=https://raw.githubusercontent.com/project/repo/main/deploy.yaml state=present",
+        "community.kubernetes.k8s: src=https://example.com/k8s.yaml state=present"
+      ],
+      "safe": [
+        "community.kubernetes.k8s: src=./deploy.yaml state=present",
+        "community.kubernetes.k8s: definition='{{ lookup(\"file\", \"./deploy.yaml\") }}' state=present"
+      ]
+    }
+  },
+  {
+    "id": "ansible-terraform-destroy",
+    "title": "Runs terraform destroy via Ansible",
+    "severity": "high",
+    "category": "ansible",
+    "pattern": "\\bcommunity\\.terraform\\.terraform_plan\\s*[:=]\\s*[^\\n]*\\bdestroy\\s*[:=]\\s*(?:yes|true)\\b|\\bcommunity\\.terraform\\.terraform_apply\\s*[:=]\\s*[^\\n]*\\bdestroy\\s*[:=]\\s*(?:yes|true)\\b",
+    "flags": "i",
+    "explain": "Terraform destroy deletes all managed infrastructure resources (databases, networks, servers).",
+    "safer": "Run terraform plan -destroy first, confirm the plan, and use a separate apply step with manual approval.",
+    "examples": {
+      "match": [
+        "community.terraform.terraform_plan: project_path=/infra destroy=yes",
+        "community.terraform.terraform_apply: project_path=/infra destroy=true"
+      ],
+      "safe": [
+        "community.terraform.terraform_plan: project_path=/infra",
+        "community.terraform.terraform_apply: project_path=/infra plan_file=tfplan"
+      ]
+    }
+  },
+  {
+    "id": "ansible-firewall-disable",
+    "title": "Disables firewall with Ansible",
+    "severity": "medium",
+    "category": "ansible",
+    "pattern": "\\b(?:firewalld|ufw|iptables)\\s*[:=]\\s*[^\\n]*\\bstate\\s*[:=]\\s*(?:disabled|absent)\\b|\\bansible\\.builtin\\.firewalld\\s*[:=]\\s*[^\\n]*\\bstate\\s*[:=]\\s*disabled",
+    "flags": "i",
+    "explain": "Disabling the firewall exposes all listening services to the network.",
+    "safer": "Open only required ports with specific rules instead of disabling entirely.",
+    "examples": {
+      "match": [
+        "firewalld: state=disabled",
+        "ufw: state=disabled",
+        "ansible.builtin.firewalld: state=disabled"
+      ],
+      "safe": [
+        "firewalld: service=http permanent=yes state=enabled immediate=yes",
+        "ufw: rule=allow port=80 proto=tcp",
+        "iptables: chain=INPUT jump=ACCEPT protocol=tcp destination_port=22"
+      ]
+    }
+  },
+  {
+    "id": "ansible-selinux-disable",
+    "title": "Disables SELinux with Ansible",
+    "severity": "medium",
+    "category": "ansible",
+    "pattern": "\\bselinux\\s*[:=]\\s*[^\\n]*\\bstate\\s*[:=]\\s*(?:disabled|permissive)\\b",
+    "flags": "i",
+    "explain": "Disabling SELinux removes mandatory access controls that limit damage from compromised services.",
+    "safer": "Set SELinux to enforcing and create custom policies for any denials using audit2allow.",
+    "examples": {
+      "match": [
+        "selinux: state=disabled",
+        "selinux: state=permissive"
+      ],
+      "safe": [
+        "selinux: state=enforcing",
+        "selinux: state=enforcing policy=targeted"
+      ]
+    }
+  },
+  {
+    "id": "ansible-reboot-immediate",
+    "title": "Reboots hosts immediately",
+    "severity": "medium",
+    "category": "ansible",
+    "pattern": "\\breboot\\s*[:=]\\s*(?:$|(?![^\\n]*\\b(?:pre_reboot_delay|post_reboot_delay)\\s*[:=])[^\\n]*$)",
+    "explain": "Immediate reboot can interrupt running services and cause data loss on stateful workloads.",
+    "safer": "Use reboot with a delay, schedule during maintenance window, or drain nodes first (for k8s).",
+    "examples": {
+      "match": [
+        "reboot:",
+        "reboot: msg='Kernel updated' connect_timeout=10 reboot_timeout=300"
+      ],
+      "safe": [
+        "systemd: name=myapp state=stopped",
+        "reboot: msg='Scheduled maintenance' post_reboot_delay=60",
+        "systemd: name=myapp state=started"
+      ]
+    }
+  },
+  {
+    "id": "ansible-debug-secrets",
+    "title": "Prints secrets with debug module",
+    "severity": "high",
+    "category": "ansible",
+    "pattern": "\\bdebug\\s*[:=]\\s*[^\\n]*\\b(?:var|msg)\\s*[:=]\\s*[^\\n]*\\b(?!(?:non_secret_var|ansible_facts|Task completed)\\b)(?:[a-zA-Z_][a-zA-Z0-9_]*_)?(?:password|secret|token|api[_-]?key|private[_-]?key|credentials)(?:_[a-zA-Z0-9_]+)?\\b",
+    "flags": "i",
+    "explain": "Debug output appears in logs and console, exposing secrets to anyone with access to the playbook run.",
+    "safer": "Never debug secret variables. Use no_log: true on tasks that handle secrets.",
+    "examples": {
+      "match": [
+        "debug: var=db_password",
+        "debug: var=aws_secret_access_key",
+        "debug: msg='The token is {{ api_token }}'"
+      ],
+      "safe": [
+        "debug: var=ansible_facts",
+        "debug: msg='Task completed successfully'",
+        "debug: var=non_secret_var"
+      ]
+    }
+  },
+  {
+    "id": "ansible-no-log-missing",
+    "title": "Task handles secrets without no_log",
+    "severity": "medium",
+    "category": "ansible",
+    "pattern": "\\b(?:set_fact|shell|command|uri|community\\.general\\.\\w+)\\s*[:=]\\s*[^\\n]*(?:password|secret|token|api[_-]?key|private[_-]?key)\\b(?![\\s\\S]*\\bno_log\\s*[:=]\\s*(?:yes|true)\\b)",
+    "flags": "is",
+    "scope": "block",
+    "explain": "Tasks that process secrets should use no_log: true to prevent secrets from appearing in output.",
+    "safer": "Add no_log: true to any task that reads, writes, or processes secrets.",
+    "examples": {
+      "match": [
+        "set_fact: db_password='{{ lookup(\"password\", \"/dev/null length=20\") }}'",
+        "uri: url=https://api.example.com method=POST body='{\"password\": \"{{ secret }}\"}'"
+      ],
+      "safe": [
+        "set_fact: db_password='{{ lookup(\"password\", \"/dev/null length=20\") }}'\n  no_log: true",
+        "uri: url=https://api.example.com method=POST body='{\"password\": \"{{ secret }}\"}'\n  no_log: true"
+      ]
+    }
+  }
+]

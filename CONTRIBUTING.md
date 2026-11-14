@@ -20,7 +20,7 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Yo
 You need Node.js 18 or newer, only for running tests and rebuilding the bundle.
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/cmdguard.git
+git clone https://github.com/Jani-shiv/cmdguard.git
 cd cmdguard
 npm test
 ```
