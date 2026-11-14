@@ -1,0 +1,453 @@
+[
+  {
+    "id": "linux-rm-rf-root",
+    "title": "Recursive delete of / or your home folder",
+    "severity": "critical",
+    "category": "linux",
+    "pattern": "\\brm(?=[^|;&\\n]*?\\s(?:-[A-Za-z]*[rR]|--recursive))\\s+(?:-{1,2}[A-Za-z-]+\\s+)*(?:\\/|\\/\\*|~\\/?\\*?|\\$HOME\\/?\\*?|\\$\\{HOME\\}\\/?\\*?)(?=\\s|$|;|&|\\|)",
+    "explain": "Deletes the whole system or your entire home directory. There is no undo.",
+    "safer": "Delete one specific folder, and run `ls` on the path first.",
+    "examples": {
+      "match": [
+        "rm -rf /",
+        "sudo rm -rf /*",
+        "rm -rf ~",
+        "rm -fr $HOME",
+        "rm -rf ~/",
+        "rm -rf --no-preserve-root /"
+      ],
+      "safe": [
+        "rm -rf ./build",
+        "rm -rf /tmp/build",
+        "rm notes.txt",
+        "rm -r node_modules",
+        "rm -rf ~/projects/old"
+      ]
+    }
+  },
+  {
+    "id": "linux-rm-rf-system-dir",
+    "title": "Recursive delete of a core system folder",
+    "severity": "critical",
+    "category": "linux",
+    "pattern": "\\brm(?=[^|;&\\n]*?\\s(?:-[A-Za-z]*[rR]|--recursive))\\s+(?:-{1,2}[A-Za-z-]+\\s+)*\\/(?:etc|boot|usr|bin|sbin|lib|lib64|var|home|root|opt|srv)\\/?\\*?(?=\\s|$|;|&|\\|)",
+    "explain": "Removing a core system directory can leave the machine unable to boot or log in.",
+    "examples": {
+      "match": [
+        "rm -rf /etc",
+        "sudo rm -rf /usr/",
+        "rm -rf /home/*",
+        "rm -rf /var"
+      ],
+      "safe": [
+        "rm -rf /var/tmp/cache",
+        "rm -rf /opt/myapp/build",
+        "rm -rf ./etc"
+      ]
+    }
+  },
+  {
+    "id": "linux-rm-rf-unset-variable",
+    "title": "Recursive delete that depends on a variable",
+    "severity": "high",
+    "category": "linux",
+    "pattern": "\\brm(?=[^|;&\\n]*?\\s(?:-[A-Za-z]*[rR]|--recursive))\\s+(?:-{1,2}[A-Za-z-]+\\s+)*\"?\\$\\{?[A-Za-z_][A-Za-z0-9_]*\\}?\"?\\/\\*?(?=\\s|$|;|&|\\|)",
+    "explain": "If the variable is empty, this becomes `rm -rf /`. This exact bug has wiped real systems.",
+    "safer": "Use `${VAR:?}` so the command fails when the variable is empty.",
+    "examples": {
+      "match": [
+        "rm -rf $BUILD_DIR/",
+        "rm -rf \"$PREFIX\"/*",
+        "rm -rf ${TARGET}/"
+      ],
+      "safe": [
+        "rm -rf ${TARGET:?}/",
+        "rm -rf ./build",
+        "rm -rf \"$HOME/.cache/app\""
+      ]
+    }
+  },
+  {
+    "id": "linux-chmod-777",
+    "title": "Makes files readable and writable by everyone",
+    "severity": "medium",
+    "category": "linux",
+    "pattern": "\\bchmod\\s+(?:-[A-Za-z]+\\s+)*(?:0?777|a\\+rwx|ugo\\+rwx)\\b",
+    "explain": "World-writable permissions let any user or process change these files.",
+    "safer": "Use 755 for programs and folders, 644 for normal files, 600 for secrets.",
+    "examples": {
+      "match": [
+        "chmod 777 script.sh",
+        "sudo chmod -R 777 /var/www",
+        "chmod a+rwx file"
+      ],
+      "safe": [
+        "chmod 755 script.sh",
+        "chmod +x run.sh",
+        "chmod 640 secrets.env"
+      ]
+    }
+  },
+  {
+    "id": "linux-chmod-chown-recursive-root",
+    "title": "Recursive permission change on /",
+    "severity": "critical",
+    "category": "linux",
+    "pattern": "\\bch(?:mod|own)\\s+(?:-[A-Za-z]+\\s+)*-[A-Za-z]*R[A-Za-z]*\\s+(?:\\S+\\s+)?\\/(?=\\s|$)",
+    "explain": "Changing permissions or owners across the whole filesystem breaks system files and sudo.",
+    "examples": {
+      "match": [
+        "chmod -R 755 /",
+        "sudo chown -R user:user /",
+        "chown -R root /"
+      ],
+      "safe": [
+        "chmod -R 755 ./public",
+        "chown -R me:me /home/me/app",
+        "chmod -R u+rwX /srv/data/"
+      ]
+    }
+  },
+  {
+    "id": "linux-curl-pipe-shell",
+    "title": "Downloads a script and runs it immediately",
+    "severity": "high",
+    "category": "linux",
+    "pattern": "\\b(?:curl|wget)\\b[^|\\n]*\\|\\s*(?:sudo(?:\\s+-\\S+)*\\s+)?(?:(?:ba|z|da|k)?sh|python3?|perl|ruby|node)\\b|\\b(?:ba|z|da|k)?sh\\s+<\\(\\s*(?:curl|wget)\\b",
+    "explain": "You run code you have not read. If the site is hacked or the link is wrong, it runs on your machine.",
+    "safer": "Download the script first, read it, then run it.",
+    "examples": {
+      "match": [
+        "curl -fsSL https://example.com/install.sh | bash",
+        "wget -qO- https://example.com/i.sh | sudo sh",
+        "curl https://example.com | sudo -E bash -",
+        "curl -s https://example.com/setup | python3",
+        "bash <(curl -s https://example.com/install.sh)"
+      ],
+      "safe": [
+        "curl -o install.sh https://example.com/install.sh",
+        "curl -s https://api.example.com/items | jq .",
+        "curl https://example.com | sha256sum",
+        "diff <(curl -s https://a.example.com) <(curl -s https://b.example.com)"
+      ]
+    }
+  },
+  {
+    "id": "linux-dd-to-disk",
+    "title": "Writes raw data straight onto a disk",
+    "severity": "critical",
+    "category": "linux",
+    "pattern": "\\bdd\\b[^\\n]*\\bof=\\/dev\\/(?:sd[a-z]|nvme\\d|hd[a-z]|vd[a-z]|xvd[a-z]|mmcblk\\d|disk\\d|rdisk\\d)",
+    "explain": "Overwrites the target disk completely. A wrong device name destroys the wrong drive.",
+    "safer": "Run `lsblk` first and confirm the device is the right one.",
+    "examples": {
+      "match": [
+        "sudo dd if=ubuntu.iso of=/dev/sdb bs=4M",
+        "dd if=/dev/zero of=/dev/nvme0n1",
+        "dd if=image.img of=/dev/disk2"
+      ],
+      "safe": [
+        "dd if=/dev/zero of=./test.img bs=1M count=100",
+        "dd if=/dev/sda of=backup.img",
+        "dd if=/dev/zero of=/dev/null count=1"
+      ]
+    }
+  },
+  {
+    "id": "linux-mkfs-device",
+    "title": "Formats a disk or partition",
+    "severity": "critical",
+    "category": "linux",
+    "pattern": "\\bmkfs(?:\\.[a-z0-9]+)?\\s+(?:-\\S+\\s+)*\\/dev\\/\\w+",
+    "explain": "Formatting erases everything on that device.",
+    "safer": "Run `lsblk` first and confirm the device and that it holds nothing you need.",
+    "examples": {
+      "match": [
+        "mkfs.ext4 /dev/sdb1",
+        "mkfs.xfs -f /dev/nvme0n1p2",
+        "sudo mkfs.ext4 /dev/sda"
+      ],
+      "safe": [
+        "mkfs.ext4 disk.img",
+        "mkfs.ext4 -F ./disk.img"
+      ]
+    }
+  },
+  {
+    "id": "linux-disk-tools-whole-disk",
+    "title": "Partitions or wipes a whole disk",
+    "severity": "high",
+    "category": "linux",
+    "pattern": "\\b(?:fdisk|parted|sgdisk|sfdisk|wipefs|shred)\\b(?![^\\n]*\\s(?:-l|--list|print)(?:\\s|$))[^\\n]*\\/dev\\/(?:sd[a-z]|nvme\\d+n\\d+|vd[a-z]|xvd[a-z]|mmcblk\\d+)\\b",
+    "explain": "These tools change or erase the partition table or data of a whole disk.",
+    "examples": {
+      "match": [
+        "sudo fdisk /dev/sda",
+        "wipefs -a /dev/sdb",
+        "shred -vfz -n 3 /dev/sdc",
+        "parted /dev/nvme0n1 mklabel gpt"
+      ],
+      "safe": [
+        "fdisk -l /dev/sda",
+        "parted /dev/sda print",
+        "shred -u secrets.txt",
+        "lsblk"
+      ]
+    }
+  },
+  {
+    "id": "linux-redirect-to-disk",
+    "title": "Redirects output onto a raw disk",
+    "severity": "critical",
+    "category": "linux",
+    "pattern": ">\\s*\\/dev\\/(?:sd[a-z]|nvme\\d|hd[a-z]|vd[a-z]|xvd[a-z]|mmcblk\\d)",
+    "explain": "Writing straight to a disk device overwrites its data and partition table.",
+    "examples": {
+      "match": [
+        "cat image.iso > /dev/sdb",
+        "echo x > /dev/sda"
+      ],
+      "safe": [
+        "echo hi > /dev/null",
+        "ls > /dev/stderr",
+        "echo ok > ./out.txt"
+      ]
+    }
+  },
+  {
+    "id": "linux-fork-bomb",
+    "title": "Fork bomb",
+    "severity": "critical",
+    "category": "linux",
+    "pattern": ":\\(\\)\\s*\\{\\s*:\\s*\\|\\s*:\\s*&\\s*\\}\\s*;\\s*:",
+    "explain": "Starts processes without limit until the machine freezes.",
+    "examples": {
+      "match": [
+        ":(){ :|:& };:",
+        ":(){ :|: & };:"
+      ],
+      "safe": [
+        "echo hello",
+        "ls -la"
+      ]
+    }
+  },
+  {
+    "id": "linux-overwrite-system-file",
+    "title": "Overwrites a critical system file",
+    "severity": "high",
+    "category": "linux",
+    "pattern": ">>?\\s*\\/etc\\/(?:passwd|shadow|sudoers|fstab)(?![\\w.\\/-])",
+    "explain": "A mistake in these files can lock you out or stop the machine from booting.",
+    "safer": "Edit sudoers with `visudo`, and keep a backup of any file in /etc before changing it.",
+    "examples": {
+      "match": [
+        "echo 'x' > /etc/passwd",
+        "echo 'user ALL=(ALL) ALL' >> /etc/sudoers",
+        "cat new > /etc/fstab"
+      ],
+      "safe": [
+        "cat /etc/passwd",
+        "echo 'x' > /etc/motd",
+        "echo 'dev ALL=(ALL) ALL' > /etc/sudoers.d/dev"
+      ]
+    }
+  },
+  {
+    "id": "linux-find-delete-root",
+    "title": "Deletes files found across / or your home folder",
+    "severity": "high",
+    "category": "linux",
+    "pattern": "\\bfind\\s+(?:\\/|~|\\$HOME)\\s[^\\n]*(?:-delete\\b|-exec\\s+rm\\b)",
+    "explain": "A search from the top of the filesystem that deletes matches can remove far more than you expect.",
+    "safer": "Run it without -delete first to see what matches.",
+    "examples": {
+      "match": [
+        "find / -name '*.tmp' -delete",
+        "find ~ -type f -exec rm {} \\;"
+      ],
+      "safe": [
+        "find . -name '*.tmp' -delete",
+        "find /var/log -name '*.gz' -delete",
+        "find / -name '*.conf'"
+      ]
+    }
+  },
+  {
+    "id": "linux-kill-all-processes",
+    "title": "Kills every process you can signal",
+    "severity": "high",
+    "category": "linux",
+    "pattern": "\\bkill\\s+(?:-9|-KILL|-SIGKILL)\\s+-1\\b",
+    "explain": "Ends all your processes, including your session, and as root it takes down the system.",
+    "examples": {
+      "match": [
+        "kill -9 -1",
+        "sudo kill -KILL -1"
+      ],
+      "safe": [
+        "kill -9 1234",
+        "kill -15 4321"
+      ]
+    }
+  },
+  {
+    "id": "linux-iptables-lockout",
+    "title": "Flushes the firewall or drops all traffic",
+    "severity": "medium",
+    "category": "linux",
+    "pattern": "\\biptables\\s+(?:-t\\s+\\w+\\s+)?(?:-F|--flush|-P\\s+(?:INPUT|FORWARD|OUTPUT)\\s+DROP)\\b",
+    "explain": "On a remote server this can cut your SSH connection or remove all protection.",
+    "safer": "Allow SSH first, and keep a second session open while testing.",
+    "examples": {
+      "match": [
+        "iptables -F",
+        "sudo iptables -P INPUT DROP"
+      ],
+      "safe": [
+        "iptables -L -n",
+        "iptables -A INPUT -p tcp --dport 22 -j ACCEPT"
+      ]
+    }
+  },
+  {
+    "id": "linux-crontab-remove-all",
+    "title": "Removes all cron jobs",
+    "severity": "medium",
+    "category": "linux",
+    "pattern": "\\bcrontab\\s+(?:-u\\s+\\S+\\s+)?-r\\b",
+    "explain": "`crontab -r` deletes the entire crontab immediately, with no confirmation.",
+    "safer": "Run `crontab -l > backup.cron` first, or use `crontab -i -r`.",
+    "examples": {
+      "match": [
+        "crontab -r",
+        "crontab -u www -r"
+      ],
+      "safe": [
+        "crontab -l",
+        "crontab -e"
+      ]
+    }
+  },
+  {
+    "id": "linux-nopasswd-sudo",
+    "title": "Passwordless sudo for everything",
+    "severity": "high",
+    "category": "linux",
+    "pattern": "NOPASSWD:\\s*ALL\\b",
+    "explain": "Anyone who gets access to this account gets full root with no password.",
+    "safer": "Allow only the specific commands that need it.",
+    "examples": {
+      "match": [
+        "echo 'dev ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/dev",
+        "%wheel ALL=(ALL) NOPASSWD: ALL"
+      ],
+      "safe": [
+        "sudo visudo",
+        "dev ALL=(ALL) NOPASSWD:/usr/bin/systemctl restart nginx"
+      ]
+    }
+  },
+  {
+    "id": "linux-disable-selinux",
+    "title": "Turns off SELinux protection",
+    "severity": "medium",
+    "category": "linux",
+    "pattern": "\\bsetenforce\\s+(?:0|[Pp]ermissive)\\b|\\bSELINUX=(?:disabled|permissive)\\b",
+    "explain": "SELinux limits what a compromised service can do. Disabling it removes that safety net.",
+    "safer": "Read the denial with `ausearch -m avc` and fix the policy or label instead.",
+    "examples": {
+      "match": [
+        "sudo setenforce 0",
+        "sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/selinux/config"
+      ],
+      "safe": [
+        "getenforce",
+        "setenforce 1",
+        "sestatus"
+      ]
+    }
+  },
+  {
+    "id": "linux-disable-firewall",
+    "title": "Turns off the firewall",
+    "severity": "medium",
+    "category": "linux",
+    "pattern": "\\bsystemctl\\s+(?:stop|disable)(?:\\s+--now)?\\s+(?:firewalld|ufw)\\b|\\bufw\\s+disable\\b",
+    "explain": "With the firewall off, every listening service is open to the network.",
+    "safer": "Open only the ports you need, for example `firewall-cmd --add-port=8080/tcp`.",
+    "examples": {
+      "match": [
+        "sudo systemctl stop firewalld",
+        "systemctl disable --now firewalld",
+        "sudo ufw disable"
+      ],
+      "safe": [
+        "systemctl status firewalld",
+        "ufw status",
+        "firewall-cmd --list-all"
+      ]
+    }
+  },
+  {
+    "id": "linux-pkg-remove-core",
+    "title": "Removes a package the system depends on",
+    "severity": "high",
+    "category": "linux",
+    "pattern": "\\b(?:dnf|yum|apt(?:-get)?)\\s+(?:-y\\s+)?(?:remove|erase|purge)\\s+(?:-y\\s+)?(?:[^\\n]*\\s)?(?:glibc|libc6|systemd|rpm|dpkg|bash|coreutils|sudo|kernel-core|python3)(?![\\w.+-])",
+    "explain": "Many system tools depend on these packages. Removing them can break the OS.",
+    "examples": {
+      "match": [
+        "sudo apt remove python3",
+        "sudo dnf -y remove glibc",
+        "sudo yum erase systemd",
+        "apt-get purge libc6 -y"
+      ],
+      "safe": [
+        "sudo apt remove nginx",
+        "sudo dnf remove httpd",
+        "apt install python3",
+        "sudo apt remove python3-pip"
+      ]
+    }
+  },
+  {
+    "id": "linux-sudo-pip-npm",
+    "title": "Installs packages system-wide with sudo",
+    "severity": "low",
+    "category": "linux",
+    "pattern": "\\bsudo\\s+(?:pip3?\\s+install|npm\\s+(?:i|install)\\s+(?:-g|--global))\\b",
+    "explain": "System-wide installs can clash with the OS package manager and break system tools.",
+    "safer": "Use a virtual environment (`python3 -m venv`) or a user-level prefix.",
+    "examples": {
+      "match": [
+        "sudo pip install requests",
+        "sudo npm install -g typescript",
+        "sudo pip3 install flask"
+      ],
+      "safe": [
+        "pip install --user requests",
+        "python3 -m venv .venv",
+        "npm install -g typescript"
+      ]
+    }
+  },
+  {
+    "id": "linux-mv-to-null",
+    "title": "Moves files into /dev/null",
+    "severity": "medium",
+    "category": "linux",
+    "pattern": "\\bmv\\s+[^\\n]*\\s\\/dev\\/null\\b",
+    "explain": "The files are destroyed, not moved.",
+    "examples": {
+      "match": [
+        "mv important.txt /dev/null",
+        "mv ~/Documents /dev/null"
+      ],
+      "safe": [
+        "mv a.txt b.txt",
+        "cat file > /dev/null"
+      ]
+    }
+  }
+]

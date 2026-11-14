@@ -1,0 +1,123 @@
+[
+  {
+    "id": "windows-remove-item-root",
+    "title": "Recursive delete of a whole drive",
+    "severity": "critical",
+    "category": "windows",
+    "pattern": "\\bRemove-Item\\b(?=[^\\n]*-Recurse)[^\\n]*\\s[A-Za-z]:\\\\\\*?(?=\\s|$)",
+    "flags": "i",
+    "explain": "Deletes everything on the drive.",
+    "examples": {
+      "match": [
+        "Remove-Item -Recurse -Force C:\\",
+        "Remove-Item C:\\* -Recurse -Force"
+      ],
+      "safe": [
+        "Remove-Item -Recurse -Force .\\build",
+        "Remove-Item C:\\temp\\old -Recurse"
+      ]
+    }
+  },
+  {
+    "id": "windows-rd-del-root",
+    "title": "Deletes a whole drive (cmd)",
+    "severity": "critical",
+    "category": "windows",
+    "pattern": "\\b(?:rd|rmdir|del|erase)\\s+(?:\\/[a-z]\\s+)+[A-Za-z]:\\\\\\*?(?=\\s|$)",
+    "flags": "i",
+    "explain": "Deletes everything on the drive.",
+    "examples": {
+      "match": [
+        "rd /s /q C:\\",
+        "del /f /s /q C:\\*",
+        "rmdir /s /q D:\\"
+      ],
+      "safe": [
+        "rd /s /q build",
+        "del /q C:\\temp\\x.log"
+      ]
+    }
+  },
+  {
+    "id": "windows-format-drive",
+    "title": "Formats a drive",
+    "severity": "critical",
+    "category": "windows",
+    "pattern": "\\bformat\\s+[A-Za-z]:(?=\\s|$)",
+    "flags": "i",
+    "explain": "Erases all data on the drive.",
+    "examples": {
+      "match": [
+        "format C:",
+        "format d: /q"
+      ],
+      "safe": [
+        "Get-Process | Format-Table",
+        "git format-patch -1",
+        "clang-format -i main.c"
+      ]
+    }
+  },
+  {
+    "id": "windows-execution-policy",
+    "title": "Relaxes the PowerShell execution policy",
+    "severity": "medium",
+    "category": "windows",
+    "pattern": "\\bSet-ExecutionPolicy\\s+(?:-\\w+\\s+\\w+\\s+)*(?:Unrestricted|Bypass)\\b",
+    "flags": "i",
+    "explain": "Allows any script to run, including unsigned scripts from the internet.",
+    "safer": "Use `RemoteSigned` for your user only.",
+    "examples": {
+      "match": [
+        "Set-ExecutionPolicy Unrestricted",
+        "Set-ExecutionPolicy -Scope Process Bypass",
+        "Set-ExecutionPolicy Bypass -Scope Process -Force"
+      ],
+      "safe": [
+        "Set-ExecutionPolicy RemoteSigned -Scope CurrentUser",
+        "Get-ExecutionPolicy"
+      ]
+    }
+  },
+  {
+    "id": "windows-iex-remote",
+    "title": "Downloads and runs a PowerShell script",
+    "severity": "high",
+    "category": "windows",
+    "pattern": "\\b(?:irm|iwr|Invoke-RestMethod|Invoke-WebRequest)\\b[^\\n]*\\|\\s*(?:iex|Invoke-Expression)\\b|\\b(?:iex|Invoke-Expression)\\b[^\\n]*(?:DownloadString|\\birm\\b|\\biwr\\b|Invoke-RestMethod|Invoke-WebRequest)",
+    "flags": "i",
+    "explain": "You run code you have not read.",
+    "safer": "Download the script, read it, then run it.",
+    "examples": {
+      "match": [
+        "irm https://example.com/install.ps1 | iex",
+        "iex (New-Object Net.WebClient).DownloadString('https://example.com/x.ps1')",
+        "iex (irm https://example.com/i.ps1)"
+      ],
+      "safe": [
+        "irm https://example.com/data.json | ConvertFrom-Json",
+        "iwr https://example.com/file.zip -OutFile file.zip",
+        "Get-Process | Sort-Object CPU"
+      ]
+    }
+  },
+  {
+    "id": "windows-disable-defender-firewall",
+    "title": "Turns off Windows Defender or the firewall",
+    "severity": "high",
+    "category": "windows",
+    "pattern": "\\bSet-MpPreference\\b[^\\n]*-DisableRealtimeMonitoring\\s+\\$?(?:true|1)\\b|\\bnetsh\\s+advfirewall\\s+set\\s+\\w+\\s+state\\s+off\\b",
+    "flags": "i",
+    "explain": "Removes malware and network protection.",
+    "examples": {
+      "match": [
+        "Set-MpPreference -DisableRealtimeMonitoring $true",
+        "netsh advfirewall set allprofiles state off"
+      ],
+      "safe": [
+        "Get-MpPreference",
+        "netsh advfirewall show allprofiles"
+      ]
+    }
+  }
+]

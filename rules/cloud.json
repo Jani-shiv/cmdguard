@@ -1,0 +1,170 @@
+[
+  {
+    "id": "cloud-terraform-destroy",
+    "title": "Terraform destroy",
+    "severity": "high",
+    "category": "cloud",
+    "pattern": "\\b(?:terraform|tofu)\\s+destroy\\b",
+    "explain": "Deletes every resource managed by this configuration, such as databases and networks.",
+    "safer": "Run `terraform plan -destroy` first and check you are in the right workspace.",
+    "examples": {
+      "match": [
+        "terraform destroy",
+        "terraform destroy -auto-approve",
+        "tofu destroy"
+      ],
+      "safe": [
+        "terraform plan -destroy",
+        "terraform plan"
+      ]
+    }
+  },
+  {
+    "id": "cloud-terraform-auto-approve",
+    "title": "Terraform apply without review",
+    "severity": "high",
+    "category": "cloud",
+    "pattern": "\\b(?:terraform|tofu)\\s+(?:apply|destroy)\\b[^\\n]*\\s-auto-approve\\b",
+    "explain": "Changes are applied without showing you the plan first.",
+    "examples": {
+      "match": [
+        "terraform apply -auto-approve",
+        "tofu apply -auto-approve"
+      ],
+      "safe": [
+        "terraform apply",
+        "terraform apply tfplan"
+      ]
+    }
+  },
+  {
+    "id": "cloud-aws-s3-delete",
+    "title": "Bulk delete in S3",
+    "severity": "high",
+    "category": "cloud",
+    "pattern": "\\baws\\s+s3\\s+(?:rm\\b[^\\n]*--recursive|rb\\b[^\\n]*--force|sync\\b[^\\n]*--delete)\\b",
+    "explain": "Removes many objects, or a whole bucket, at once.",
+    "safer": "Add `--dryrun` first to see what would be deleted.",
+    "examples": {
+      "match": [
+        "aws s3 rm s3://my-bucket --recursive",
+        "aws s3 rb s3://my-bucket --force",
+        "aws s3 sync ./site s3://my-bucket --delete"
+      ],
+      "safe": [
+        "aws s3 ls",
+        "aws s3 cp file.txt s3://my-bucket/",
+        "aws s3 sync ./site s3://my-bucket"
+      ]
+    }
+  },
+  {
+    "id": "cloud-aws-public-acl",
+    "title": "Makes S3 objects or buckets public",
+    "severity": "high",
+    "category": "cloud",
+    "pattern": "--acl\\s+public-read(?:-write)?\\b|\\bput-bucket-acl\\b[^\\n]*public-read",
+    "explain": "Anyone on the internet can read (or write) the data.",
+    "examples": {
+      "match": [
+        "aws s3 cp site.zip s3://my-bucket --acl public-read",
+        "aws s3api put-bucket-acl --bucket b --acl public-read-write"
+      ],
+      "safe": [
+        "aws s3 cp site.zip s3://my-bucket",
+        "aws s3 cp site.zip s3://my-bucket --acl private"
+      ]
+    }
+  },
+  {
+    "id": "cloud-aws-open-security-group",
+    "title": "Opens a security group to the whole internet",
+    "severity": "high",
+    "category": "cloud",
+    "pattern": "\\bauthorize-security-group-ingress\\b[^\\n]*(?:0\\.0\\.0\\.0\\/0|::\\/0)",
+    "explain": "The port becomes reachable from any address, which is risky for SSH, databases and admin ports.",
+    "safer": "Allow only your own IP range.",
+    "examples": {
+      "match": [
+        "aws ec2 authorize-security-group-ingress --group-id sg-0123 --protocol tcp --port 22 --cidr 0.0.0.0/0",
+        "aws ec2 authorize-security-group-ingress --group-id sg-0123 --protocol tcp --port 3306 --cidr ::/0"
+      ],
+      "safe": [
+        "aws ec2 authorize-security-group-ingress --group-id sg-0123 --protocol tcp --port 22 --cidr 10.0.0.0/16",
+        "aws ec2 describe-security-groups"
+      ]
+    }
+  },
+  {
+    "id": "cloud-delete-project-or-group",
+    "title": "Deletes a whole cloud project or resource group",
+    "severity": "high",
+    "category": "cloud",
+    "pattern": "\\bgcloud\\s+projects\\s+delete\\b|\\baz\\s+group\\s+delete\\b",
+    "explain": "Everything inside the project or resource group is removed.",
+    "examples": {
+      "match": [
+        "gcloud projects delete my-project",
+        "az group delete --name prod-rg --yes"
+      ],
+      "safe": [
+        "gcloud projects list",
+        "az group list"
+      ]
+    }
+  },
+  {
+    "id": "cloud-gsutil-recursive-delete",
+    "title": "Recursive delete in Google Cloud Storage",
+    "severity": "high",
+    "category": "cloud",
+    "pattern": "\\bgsutil\\s+(?:-m\\s+)?rm\\b[^\\n]*\\s-[a-zA-Z]*r[a-zA-Z]*\\b",
+    "explain": "Removes a bucket or folder and everything in it.",
+    "examples": {
+      "match": [
+        "gsutil -m rm -r gs://my-bucket",
+        "gsutil rm -r gs://b/dir"
+      ],
+      "safe": [
+        "gsutil ls gs://my-bucket",
+        "gsutil rm gs://my-bucket/file.txt"
+      ]
+    }
+  },
+  {
+    "id": "cloud-aws-terminate-instances",
+    "title": "Terminates EC2 instances",
+    "severity": "medium",
+    "category": "cloud",
+    "pattern": "\\baws\\s+ec2\\s+terminate-instances\\b",
+    "explain": "Terminated instances cannot be restarted, and their local disks are lost.",
+    "examples": {
+      "match": [
+        "aws ec2 terminate-instances --instance-ids i-0123456789abcdef0",
+        "aws ec2 terminate-instances --instance-ids i-0aaa i-0bbb"
+      ],
+      "safe": [
+        "aws ec2 describe-instances",
+        "aws ec2 stop-instances --instance-ids i-0123456789abcdef0"
+      ]
+    }
+  },
+  {
+    "id": "cloud-aws-rds-delete-no-snapshot",
+    "title": "Deletes an RDS database with no final snapshot",
+    "severity": "high",
+    "category": "cloud",
+    "pattern": "\\baws\\s+rds\\s+delete-db-(?:instance|cluster)\\b[^\\n]*--skip-final-snapshot",
+    "explain": "The database and its data are gone with no backup to restore from.",
+    "examples": {
+      "match": [
+        "aws rds delete-db-instance --db-instance-identifier prod --skip-final-snapshot",
+        "aws rds delete-db-cluster --db-cluster-identifier prod --skip-final-snapshot"
+      ],
+      "safe": [
+        "aws rds describe-db-instances",
+        "aws rds delete-db-instance --db-instance-identifier prod --final-db-snapshot-identifier prod-final"
+      ]
+    }
+  }
+]

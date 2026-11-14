@@ -1,0 +1,144 @@
+[
+  {
+    "id": "database-drop",
+    "title": "Drops a database, schema or table",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bDROP\\s+(?:DATABASE|SCHEMA|TABLE)\\b",
+    "flags": "i",
+    "explain": "The data is deleted and, without a backup, it cannot be recovered.",
+    "safer": "Take a backup first and run it inside a transaction where possible.",
+    "examples": {
+      "match": [
+        "DROP DATABASE production;",
+        "drop table users;",
+        "DROP TABLE IF EXISTS orders;",
+        "DROP SCHEMA public CASCADE;"
+      ],
+      "safe": [
+        "SELECT * FROM drop_logs;",
+        "ALTER TABLE users ADD COLUMN dropdown int;"
+      ]
+    }
+  },
+  {
+    "id": "database-truncate",
+    "title": "Truncates a table",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bTRUNCATE\\s+(?:TABLE\\s+)?[\\w.\"`\\[\\]]+",
+    "flags": "i",
+    "explain": "Removes every row from the table, and in many databases it cannot be rolled back.",
+    "examples": {
+      "match": [
+        "TRUNCATE TABLE users;",
+        "truncate users;"
+      ],
+      "safe": [
+        "SELECT TRUNCATE(3.14159, 2);",
+        "truncate -s 0 app.log"
+      ]
+    }
+  },
+  {
+    "id": "database-delete-without-where",
+    "title": "DELETE without a WHERE clause",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bDELETE\\s+FROM\\s+[\\w.\"`\\[\\]]+(?!\\s+(?:WHERE|USING|RETURNING|ORDER|LIMIT)\\b)\\s*(?:;|$)",
+    "flags": "im",
+    "scope": "block",
+    "explain": "Deletes every row in the table.",
+    "safer": "Run a SELECT with the same WHERE first and check the row count.",
+    "examples": {
+      "match": [
+        "DELETE FROM users;",
+        "delete from orders"
+      ],
+      "safe": [
+        "DELETE FROM users WHERE id = 42;",
+        "DELETE FROM users\nWHERE created_at < now();"
+      ]
+    }
+  },
+  {
+    "id": "database-update-without-where",
+    "title": "UPDATE without a WHERE clause",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bUPDATE\\s+[\\w.\"`\\[\\]]+\\s+SET\\b(?![^;]*\\bWHERE\\b)",
+    "flags": "i",
+    "scope": "block",
+    "explain": "Changes every row in the table.",
+    "examples": {
+      "match": [
+        "UPDATE users SET role = 'admin';",
+        "update accounts set balance = 0"
+      ],
+      "safe": [
+        "UPDATE users SET role = 'admin' WHERE id = 1;",
+        "UPDATE users\nSET role = 'admin'\nWHERE id = 1;"
+      ]
+    }
+  },
+  {
+    "id": "database-redis-flush",
+    "title": "Flushes Redis data",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bFLUSH(?:ALL|DB)\\b",
+    "flags": "i",
+    "explain": "Deletes all keys in one database or in every database.",
+    "examples": {
+      "match": [
+        "redis-cli FLUSHALL",
+        "FLUSHDB ASYNC",
+        "redis-cli flushdb"
+      ],
+      "safe": [
+        "redis-cli GET key",
+        "FLUSH PRIVILEGES;"
+      ]
+    }
+  },
+  {
+    "id": "database-mongo-drop",
+    "title": "Drops or empties a MongoDB database or collection",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\.(?:dropDatabase|drop)\\s*\\(\\s*\\)|\\.deleteMany\\s*\\(\\s*\\{\\s*\\}\\s*\\)",
+    "explain": "Deletes all data in the database or collection.",
+    "examples": {
+      "match": [
+        "db.dropDatabase()",
+        "db.users.drop()",
+        "db.orders.deleteMany({})"
+      ],
+      "safe": [
+        "db.users.find({})",
+        "db.users.deleteMany({ active: false })",
+        "df.drop(columns=['a'])"
+      ]
+    }
+  },
+  {
+    "id": "database-grant-all-everything",
+    "title": "Grants all privileges on every database",
+    "severity": "medium",
+    "category": "database",
+    "pattern": "\\bGRANT\\s+ALL\\s+(?:PRIVILEGES\\s+)?ON\\s+\\*\\.\\*(?=\\s|$)",
+    "flags": "i",
+    "explain": "The account gets full control of all databases.",
+    "safer": "Grant only the privileges the app needs on its own database.",
+    "examples": {
+      "match": [
+        "GRANT ALL PRIVILEGES ON *.* TO 'app'@'%';",
+        "grant all on *.* to 'admin'@'localhost';"
+      ],
+      "safe": [
+        "GRANT SELECT ON app.* TO 'report'@'%';",
+        "GRANT ALL PRIVILEGES ON app.* TO 'app'@'localhost';"
+      ]
+    }
+  }
+]

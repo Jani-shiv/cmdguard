@@ -1,0 +1,115 @@
+[
+  {
+    "id": "kubernetes-delete-all",
+    "title": "Deletes every resource of a kind or in every namespace",
+    "severity": "high",
+    "category": "kubernetes",
+    "pattern": "\\bkubectl\\s+delete\\b[^\\n]*(?:\\s--all\\b|\\s--all-namespaces\\b|\\s-A(?=\\s|$))",
+    "explain": "Removes all matching resources at once, and possibly across the whole cluster.",
+    "safer": "Check the target with `kubectl config current-context` and use `--dry-run=client` first.",
+    "examples": {
+      "match": [
+        "kubectl delete pods --all",
+        "kubectl delete deployments --all -A",
+        "kubectl delete pod -A -l app=x"
+      ],
+      "safe": [
+        "kubectl delete pod my-pod -n dev",
+        "kubectl delete -f deployment.yaml",
+        "kubectl get pods -A"
+      ]
+    }
+  },
+  {
+    "id": "kubernetes-delete-namespace",
+    "title": "Deletes a namespace",
+    "severity": "high",
+    "category": "kubernetes",
+    "pattern": "\\bkubectl\\s+delete\\s+(?:ns|namespaces?)\\b",
+    "explain": "Deleting a namespace removes everything inside it, including volumes and secrets.",
+    "examples": {
+      "match": [
+        "kubectl delete namespace production",
+        "kubectl delete ns staging"
+      ],
+      "safe": [
+        "kubectl get ns",
+        "kubectl create namespace dev"
+      ]
+    }
+  },
+  {
+    "id": "kubernetes-apply-remote-manifest",
+    "title": "Applies a manifest straight from the internet",
+    "severity": "medium",
+    "category": "kubernetes",
+    "pattern": "\\bkubectl\\s+(?:apply|create)\\b[^\\n]*\\s-f\\s+https?:\\/\\/",
+    "explain": "You apply YAML you have not read, which can create privileged workloads in your cluster.",
+    "safer": "Download the file, read it, then apply the local copy.",
+    "examples": {
+      "match": [
+        "kubectl apply -f https://example.com/install.yaml",
+        "kubectl create -f http://example.com/deploy.yaml"
+      ],
+      "safe": [
+        "kubectl apply -f deployment.yaml",
+        "kubectl apply -f ./k8s/"
+      ]
+    }
+  },
+  {
+    "id": "kubernetes-cluster-admin-binding",
+    "title": "Grants cluster-admin",
+    "severity": "high",
+    "category": "kubernetes",
+    "pattern": "\\bkubectl\\s+create\\s+clusterrolebinding\\b[^\\n]*\\bcluster-admin\\b",
+    "explain": "cluster-admin gives full control over the entire cluster.",
+    "safer": "Give the smallest role that works, scoped to one namespace.",
+    "examples": {
+      "match": [
+        "kubectl create clusterrolebinding root --clusterrole=cluster-admin --user=me",
+        "kubectl create clusterrolebinding ci --clusterrole=cluster-admin --serviceaccount=default:ci"
+      ],
+      "safe": [
+        "kubectl create rolebinding dev --clusterrole=view --user=me",
+        "kubectl get clusterrolebindings"
+      ]
+    }
+  },
+  {
+    "id": "kubernetes-insecure-tls",
+    "title": "Skips TLS verification for the cluster",
+    "severity": "medium",
+    "category": "kubernetes",
+    "pattern": "\\bkubectl\\b[^\\n]*--insecure-skip-tls-verify\\b",
+    "explain": "Without certificate checks, someone on the network can impersonate your cluster.",
+    "examples": {
+      "match": [
+        "kubectl get pods --insecure-skip-tls-verify",
+        "kubectl --insecure-skip-tls-verify=true get nodes"
+      ],
+      "safe": [
+        "kubectl get pods",
+        "kubectl config view"
+      ]
+    }
+  },
+  {
+    "id": "kubernetes-force-delete-pod",
+    "title": "Force deletes a pod immediately",
+    "severity": "medium",
+    "category": "kubernetes",
+    "pattern": "\\bkubectl\\s+delete\\b[^\\n]*--force\\b[^\\n]*--grace-period[= ]0\\b|\\bkubectl\\s+delete\\b[^\\n]*--grace-period[= ]0\\b[^\\n]*--force\\b",
+    "explain": "Skips the graceful shutdown. For stateful workloads this can cause data loss or duplicate pods.",
+    "examples": {
+      "match": [
+        "kubectl delete pod web-1 --force --grace-period=0",
+        "kubectl delete pod web-1 --grace-period=0 --force"
+      ],
+      "safe": [
+        "kubectl delete pod web-1 --grace-period=30",
+        "kubectl delete pod web-1"
+      ]
+    }
+  }
+]

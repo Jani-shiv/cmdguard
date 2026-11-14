@@ -1,0 +1,125 @@
+[
+  {
+    "id": "git-force-push",
+    "title": "Force push",
+    "severity": "medium",
+    "category": "git",
+    "pattern": "\\bgit\\s+push\\b[^\\n]*\\s(?:--force|-f)(?=\\s|$)",
+    "explain": "Overwrites the remote branch and can erase other people's commits.",
+    "safer": "Use `git push --force-with-lease`, which refuses if someone else pushed.",
+    "examples": {
+      "match": [
+        "git push --force origin main",
+        "git push -f",
+        "git push origin main -f"
+      ],
+      "safe": [
+        "git push --force-with-lease",
+        "git push origin main",
+        "git push -u origin feature"
+      ]
+    }
+  },
+  {
+    "id": "git-reset-hard",
+    "title": "Hard reset",
+    "severity": "medium",
+    "category": "git",
+    "pattern": "\\bgit\\s+reset\\s+(?:[^\\n]*\\s)?--hard\\b",
+    "explain": "Throws away all uncommitted changes in tracked files, and they usually cannot be recovered.",
+    "safer": "Run `git stash` first so you can get your changes back.",
+    "examples": {
+      "match": [
+        "git reset --hard HEAD~3",
+        "git reset HEAD~1 --hard",
+        "git reset --hard"
+      ],
+      "safe": [
+        "git reset --soft HEAD~1",
+        "git reset HEAD file.txt"
+      ]
+    }
+  },
+  {
+    "id": "git-clean-force",
+    "title": "Deletes untracked files",
+    "severity": "medium",
+    "category": "git",
+    "pattern": "\\bgit\\s+clean(?![^\\n]*\\s(?:-[a-zA-Z]*n[a-zA-Z]*|--dry-run)(?:\\s|$))\\s+(?:-[a-zA-Z]+\\s+)*-[a-zA-Z]*f[a-zA-Z]*\\b",
+    "explain": "Untracked files are not in git, so they cannot be restored afterwards.",
+    "safer": "Run `git clean -nd` first to preview what will be deleted.",
+    "examples": {
+      "match": [
+        "git clean -fd",
+        "git clean -fdx",
+        "git clean -xdf"
+      ],
+      "safe": [
+        "git clean -n",
+        "git clean -nfd",
+        "git clean --dry-run -fd"
+      ]
+    }
+  },
+  {
+    "id": "git-discard-all-changes",
+    "title": "Discards all local changes",
+    "severity": "medium",
+    "category": "git",
+    "pattern": "\\bgit\\s+(?:checkout|restore)\\s+(?:--\\s+)?\\.(?=\\s|$)",
+    "explain": "Reverts every modified file in the folder and the changes cannot be recovered.",
+    "safer": "Run `git stash` first, or restore only the file you mean.",
+    "examples": {
+      "match": [
+        "git checkout .",
+        "git restore .",
+        "git checkout -- ."
+      ],
+      "safe": [
+        "git checkout main",
+        "git restore src/app.js",
+        "git checkout -b feature"
+      ]
+    }
+  },
+  {
+    "id": "git-rewrite-history",
+    "title": "Rewrites or destroys git history",
+    "severity": "high",
+    "category": "git",
+    "pattern": "\\bgit\\s+filter-branch\\b|\\bgit\\s+push\\b[^\\n]*\\s--mirror\\b|\\bgit\\s+reflog\\s+expire\\b[^\\n]*--expire=now",
+    "explain": "These commands rewrite history or remove the safety net used to recover lost commits.",
+    "examples": {
+      "match": [
+        "git filter-branch --tree-filter 'rm -f secrets.txt' HEAD",
+        "git push --mirror origin",
+        "git reflog expire --expire=now --all"
+      ],
+      "safe": [
+        "git log --oneline",
+        "git push origin main",
+        "git reflog"
+      ]
+    }
+  },
+  {
+    "id": "git-delete-remote-branch",
+    "title": "Deletes a remote branch",
+    "severity": "medium",
+    "category": "git",
+    "pattern": "\\bgit\\s+push\\s+\\S+\\s+(?::\\S+|--delete\\s+(?:main|master|develop|production|prod)\\b)",
+    "explain": "Removes the branch for everyone who uses the remote.",
+    "examples": {
+      "match": [
+        "git push origin :main",
+        "git push origin --delete master",
+        "git push origin :feature/old"
+      ],
+      "safe": [
+        "git push origin main",
+        "git push origin --delete feature/old",
+        "git push origin HEAD:main"
+      ]
+    }
+  }
+]

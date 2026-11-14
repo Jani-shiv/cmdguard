@@ -1,0 +1,51 @@
+name: New rule
+description: Suggest a dangerous command CmdGuard should warn about
+title: "New rule: "
+labels: ["new-rule"]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: The command(s)
+      description: Paste example commands that should trigger a warning. Use fake values, never real secrets.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it dangerous?
+      description: What happens, and who gets hurt? One or two sentences is enough.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How severe is it?
+      options:
+        - Critical (can destroy a system or give remote access)
+        - High (can destroy important data or weaken security)
+        - Medium (risky without care, often legitimate)
+        - Low (bad practice)
+    validations:
+      required: true
+  - type: textarea
+    id: safe
+    attributes:
+      label: Similar commands that are fine
+      description: Near-misses that must NOT trigger the warning. These protect against false alarms.
+      render: shell
+  - type: textarea
+    id: safer
+    attributes:
+      label: Safer alternative (optional)
+  - type: textarea
+    id: source
+    attributes:
+      label: Link to documentation (optional)
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to write this rule myself (see docs/RULES.md)

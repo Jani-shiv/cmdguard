@@ -1,0 +1,119 @@
+[
+  {
+    "id": "docker-privileged",
+    "title": "Runs a container in privileged mode",
+    "severity": "high",
+    "category": "docker",
+    "pattern": "\\bdocker\\s+run\\b[^\\n]*\\s--privileged\\b",
+    "explain": "A privileged container has almost full access to the host and can escape isolation.",
+    "safer": "Add only the specific capability you need, for example `--cap-add=NET_ADMIN`.",
+    "examples": {
+      "match": [
+        "docker run --privileged -it ubuntu",
+        "docker run -d --privileged nginx"
+      ],
+      "safe": [
+        "docker run -it ubuntu",
+        "docker run --read-only nginx"
+      ]
+    }
+  },
+  {
+    "id": "docker-socket-mount",
+    "title": "Mounts the Docker socket into a container",
+    "severity": "high",
+    "category": "docker",
+    "pattern": "(?:-v|--volume|--mount)[= ]\\S*\\/var\\/run\\/docker\\.sock|^-\\s+\\/var\\/run\\/docker\\.sock:",
+    "explain": "Anything in that container can control Docker on the host, which is the same as root.",
+    "examples": {
+      "match": [
+        "docker run -v /var/run/docker.sock:/var/run/docker.sock docker",
+        "docker run --volume=/var/run/docker.sock:/sock x",
+        "docker run --mount type=bind,source=/var/run/docker.sock,target=/x x",
+        "- /var/run/docker.sock:/var/run/docker.sock"
+      ],
+      "safe": [
+        "docker run -v ./data:/data nginx",
+        "docker ps"
+      ]
+    }
+  },
+  {
+    "id": "docker-mount-root",
+    "title": "Mounts the host root folder into a container",
+    "severity": "high",
+    "category": "docker",
+    "pattern": "(?:-v|--volume)[= ]\\/:\\/",
+    "explain": "The container can read and modify every file on the host.",
+    "examples": {
+      "match": [
+        "docker run -v /:/host alpine",
+        "docker run --volume=/:/mnt alpine"
+      ],
+      "safe": [
+        "docker run -v /data:/data alpine",
+        "docker run -v ./app:/app node"
+      ]
+    }
+  },
+  {
+    "id": "docker-prune-force",
+    "title": "Prunes Docker data without asking",
+    "severity": "medium",
+    "category": "docker",
+    "pattern": "\\bdocker\\s+(?:system|volume)\\s+prune\\b[^\\n]*(?:\\s-[a-z]*[af][a-z]*\\b|--all\\b|--volumes\\b|--force\\b)",
+    "explain": "Deletes stopped containers, unused images and possibly volumes with your data.",
+    "safer": "Run `docker system df` first, and never prune volumes that hold databases.",
+    "examples": {
+      "match": [
+        "docker system prune -a --volumes",
+        "docker system prune -af",
+        "docker volume prune -f"
+      ],
+      "safe": [
+        "docker system prune",
+        "docker system df",
+        "docker image prune"
+      ]
+    }
+  },
+  {
+    "id": "docker-remove-all",
+    "title": "Removes or kills all containers or images",
+    "severity": "medium",
+    "category": "docker",
+    "pattern": "\\bdocker\\s+(?:rm|rmi|kill|stop)\\b[^\\n]*\\$\\(\\s*docker\\s+(?:ps|images|container\\s+ls|image\\s+ls)\\b",
+    "explain": "This acts on every container or image, including ones you did not mean to touch.",
+    "examples": {
+      "match": [
+        "docker rm -f $(docker ps -aq)",
+        "docker rmi -f $(docker images -q)",
+        "docker kill $(docker ps -q)"
+      ],
+      "safe": [
+        "docker rm my-container",
+        "docker ps -a"
+      ]
+    }
+  },
+  {
+    "id": "docker-login-password-flag",
+    "title": "Password typed in the docker login command",
+    "severity": "medium",
+    "category": "docker",
+    "pattern": "\\bdocker\\s+login\\b[^\\n]*\\s(?:-p|--password)[= ][\"']?(?![$<{*]|[Yy]our|YOUR|xxx|XXX|changeme|example)[^\\s\"']{4,}",
+    "explain": "The password is saved in shell history and visible in the process list.",
+    "safer": "Use `--password-stdin` and read the secret from a file or variable.",
+    "examples": {
+      "match": [
+        "docker login -u me -p hunter2hunter",
+        "docker login registry.example.com --password Sup3rSecret"
+      ],
+      "safe": [
+        "echo $TOKEN | docker login -u me --password-stdin",
+        "docker login -u me -p $PASSWORD",
+        "docker login"
+      ]
+    }
+  }
+]

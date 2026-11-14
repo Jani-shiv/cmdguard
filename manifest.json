@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "CmdGuard - Dangerous Command Warning",
+  "short_name": "CmdGuard",
+  "version": "0.1.0",
+  "description": "Warns you before you copy risky terminal, SQL, Git, Docker and Kubernetes commands from AI chats. 100% local.",
+  "homepage_url": "https://github.com/YOUR-GITHUB-USERNAME/cmdguard",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "CmdGuard",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://www.perplexity.ai/*",
+        "https://copilot.microsoft.com/*",
+        "https://chat.deepseek.com/*"
+      ],
+      "js": ["src/engine.js", "src/rules.bundle.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

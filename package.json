@@ -1,0 +1,14 @@
+{
+  "name": "cmdguard",
+  "version": "0.1.0",
+  "description": "Chrome extension that warns you before you copy risky commands from AI chat answers. 100% local, open source.",
+  "license": "MIT",
+  "private": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build-rules.js",
+    "test": "node --test",
+    "check": "npm run build && npm test"
+  },
+  "keywords": ["chrome-extension", "security", "devops", "ai", "chatgpt", "claude", "shell", "safety"]
+}

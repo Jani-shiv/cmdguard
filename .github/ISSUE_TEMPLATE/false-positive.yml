@@ -1,0 +1,31 @@
+name: False positive (wrong warning)
+description: CmdGuard warned about a command that is fine
+title: "False positive: "
+labels: ["false-positive"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      description: Shown on the banner link, for example `git-force-push`. If you used the "Report it" link, it is already in the title.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command that was flagged
+      description: Use fake values, never real secrets.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it safe here?
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Website (optional)
+      placeholder: chatgpt.com
