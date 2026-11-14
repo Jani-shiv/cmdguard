@@ -140,5 +140,225 @@
         "GRANT ALL PRIVILEGES ON app.* TO 'app'@'localhost';"
       ]
     }
+  },
+  {
+    "id": "database-postgres-dropdb",
+    "title": "Drops a PostgreSQL database",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bdropdb\\b[^\\n]*\\s+\\w+",
+    "flags": "i",
+    "explain": "Permanently deletes a PostgreSQL database and all its data.",
+    "safer": "Use `pg_dump` to back up the database first, or use `DROP DATABASE` with IF EXISTS in a transaction.",
+    "examples": {
+      "match": [
+        "dropdb production",
+        "dropdb -U postgres mydb",
+        "dropdb --if-exists testdb"
+      ],
+      "safe": [
+        "pg_dump production > backup.sql",
+        "createdb newdb",
+        "psql -l"
+      ]
+    }
+  },
+  {
+    "id": "database-postgres-drop-table-cascade",
+    "title": "Drops PostgreSQL table with CASCADE",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bDROP\\s+TABLE\\b[^\\n]*\\s+CASCADE\\b",
+    "flags": "i",
+    "explain": "Drops a table and all objects that depend on it (views, foreign keys, sequences). Can cause cascading data loss.",
+    "safer": "Drop dependent objects individually first, or use RESTRICT (default) to prevent accidental cascade.",
+    "examples": {
+      "match": [
+        "DROP TABLE users CASCADE;",
+        "DROP TABLE IF EXISTS orders CASCADE;",
+        "drop table public.logs cascade;"
+      ],
+      "safe": [
+        "DROP TABLE users RESTRICT;",
+        "DROP TABLE IF EXISTS temp_table;",
+        "ALTER TABLE users DROP COLUMN temp_col;"
+      ]
+    }
+  },
+  {
+    "id": "database-postgres-truncate-cascade",
+    "title": "Truncates PostgreSQL table with CASCADE",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bTRUNCATE\\s+(?:TABLE\\s+)?\\w+[^\\n]*\\s+CASCADE\\b",
+    "flags": "i",
+    "explain": "Truncates a table and all tables that reference it via foreign keys, causing widespread data loss.",
+    "safer": "Truncate tables individually in the correct order, or use RESTRICT to prevent cascade.",
+    "examples": {
+      "match": [
+        "TRUNCATE TABLE users CASCADE;",
+        "TRUNCATE orders, users CASCADE;",
+        "truncate public.audit_logs cascade;"
+      ],
+      "safe": [
+        "TRUNCATE TABLE users RESTRICT;",
+        "TRUNCATE TABLE temp_logs;",
+        "DELETE FROM users WHERE created_at < '2020-01-01';"
+      ]
+    }
+  },
+  {
+    "id": "database-postgres-reindex-full",
+    "title": "Reindexes entire PostgreSQL database",
+    "severity": "medium",
+    "category": "database",
+    "pattern": "\\breindexdb\\b[^\\n]*\\s+(?:\\w+|--\\w+)",
+    "flags": "i",
+    "explain": "Rebuilds all indexes in a database, which can take a long time and lock tables, blocking writes.",
+    "safer": "Use `REINDEX TABLE` or `REINDEX INDEX` for specific indexes, or schedule during maintenance window.",
+    "examples": {
+      "match": [
+        "reindexdb production",
+        "reindexdb -U postgres mydb",
+        "reindexdb --all"
+      ],
+      "safe": [
+        "REINDEX TABLE users;",
+        "REINDEX INDEX users_email_idx;",
+        "pg_repack -t users"
+      ]
+    }
+  },
+  {
+    "id": "database-postgres-vacuum-full",
+    "title": "Runs VACUUM FULL on PostgreSQL database",
+    "severity": "medium",
+    "category": "database",
+    "pattern": "\\bVACUUM\\s+FULL\\s+(?:[\\w.]+\\s+)*[\\w.]+\\s*;",
+    "flags": "i",
+    "explain": "VACUUM FULL rewrites the entire table to disk, requiring exclusive lock and significant disk space. Can block all access for a long time.",
+    "safer": "Use regular `VACUUM` (without FULL) for routine maintenance, or `pg_repack` for online table reorganization.",
+    "examples": {
+      "match": [
+        "VACUUM FULL users;",
+        "VACUUM FULL ANALYZE;",
+        "VACUUM FULL public.large_table;"
+      ],
+      "safe": [
+        "VACUUM users;",
+        "VACUUM ANALYZE users;",
+        "pg_repack -t users"
+      ]
+    }
+  },
+  {
+    "id": "database-postgres-alter-system",
+    "title": "Modifies PostgreSQL system configuration",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bALTER\\s+SYSTEM\\s+(?:SET|RESET)\\b",
+    "flags": "i",
+    "explain": "Changes PostgreSQL system configuration parameters that require server restart. Incorrect values can prevent server startup.",
+    "safer": "Use `ALTER SYSTEM SET` only for well-understood parameters. Test in staging first. Use `pg_ctl reload` to apply without restart where possible.",
+    "examples": {
+      "match": [
+        "ALTER SYSTEM SET max_connections = 500;",
+        "ALTER SYSTEM SET shared_buffers = '4GB';",
+        "ALTER SYSTEM RESET work_mem;"
+      ],
+      "safe": [
+        "SHOW max_connections;",
+        "SELECT pg_reload_conf();",
+        "ALTER ROLE user SET work_mem = '256MB';"
+      ]
+    }
+  },
+  {
+    "id": "database-postgres-copy-program",
+    "title": "Uses COPY PROGRAM in PostgreSQL",
+    "severity": "critical",
+    "category": "database",
+    "pattern": "\\bCOPY\\s+(?:\\([^)]*\\)\\s+)?(?:\\w+\\s+)?(?:TO|FROM)\\s+PROGRAM\\b",
+    "flags": "i",
+    "explain": "COPY PROGRAM executes a shell command as the database user, allowing arbitrary command execution. This is a major security risk.",
+    "safer": "Use `COPY TO/FROM` with file paths, or application-level import/export. Never use COPY PROGRAM with untrusted input.",
+    "examples": {
+      "match": [
+        "COPY users FROM PROGRAM 'curl http://evil.com/data.csv';",
+        "COPY (SELECT * FROM secrets) TO PROGRAM 'gzip > /tmp/secrets.gz';",
+        "COPY logs FROM PROGRAM 'cat /var/log/syslog';"
+      ],
+      "safe": [
+        "COPY users FROM '/tmp/data.csv' CSV;",
+        "COPY (SELECT * FROM users) TO '/tmp/export.csv' CSV;",
+        "\\copy users FROM '/tmp/data.csv' CSV"
+      ]
+    }
+  },
+  {
+    "id": "database-postgres-drop-schema-cascade",
+    "title": "Drops PostgreSQL schema with CASCADE",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bDROP\\s+SCHEMA\\b[^\\n]*\\s+CASCADE\\b",
+    "flags": "i",
+    "explain": "Drops a schema and all objects within it (tables, views, functions, sequences). Cannot be rolled back.",
+    "safer": "Drop objects individually first, or use RESTRICT to prevent accidental cascade. Backup with pg_dump first.",
+    "examples": {
+      "match": [
+        "DROP SCHEMA public CASCADE;",
+        "DROP SCHEMA IF EXISTS old_schema CASCADE;",
+        "DROP SCHEMA analytics CASCADE;"
+      ],
+      "safe": [
+        "DROP SCHEMA IF EXISTS temp_schema RESTRICT;",
+        "DROP TABLE public.old_table;",
+        "ALTER SCHEMA old RENAME TO archive;"
+      ]
+    }
+  },
+  {
+    "id": "database-postgres-pg-dropcluster",
+    "title": "Drops PostgreSQL cluster with pg_dropcluster",
+    "severity": "critical",
+    "category": "database",
+    "pattern": "\\bpg_dropcluster\\b[^\\n]*\\s+\\d+(?:\\.\\d+)?\\s+\\w+",
+    "flags": "i",
+    "explain": "Drops an entire PostgreSQL cluster (data directory, config, logs). All databases in the cluster are destroyed.",
+    "safer": "Use `pg_dumpall` to backup all databases first. Verify the cluster version and name before dropping.",
+    "examples": {
+      "match": [
+        "pg_dropcluster 14 main",
+        "pg_dropcluster 15 test --stop",
+        "sudo pg_dropcluster 16 data --force"
+      ],
+      "safe": [
+        "pg_dumpall > all_dbs.sql",
+        "pg_lsclusters",
+        "pg_ctlcluster 14 main stop"
+      ]
+    }
+  },
+  {
+    "id": "database-postgres-pg-ctl-stop-immediate",
+    "title": "Stops PostgreSQL immediately with pg_ctl",
+    "severity": "high",
+    "category": "database",
+    "pattern": "\\bpg_ctl\\b[^\\n]*\\s-m\\s+(?:immediate|abort)\\b",
+    "flags": "i",
+    "explain": "Immediate shutdown aborts all connections and transactions without cleanup. Can cause database corruption and require recovery on restart.",
+    "safer": "Use `pg_ctl stop -m fast` (waits for transactions to finish) or `pg_ctl stop -m smart` (waits for all connections to close).",
+    "examples": {
+      "match": [
+        "pg_ctl -D /var/lib/pgsql/14/data stop -m immediate",
+        "pg_ctl stop -m abort",
+        "sudo pg_ctl -D /data stop -m immediate"
+      ],
+      "safe": [
+        "pg_ctl stop -m fast",
+        "pg_ctl stop -m smart",
+        "pg_ctl reload"
+      ]
+    }
   }
 ]

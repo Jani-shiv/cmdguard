@@ -1,0 +1,310 @@
+[
+  {
+    "id": "macos-rm-rf-root",
+    "title": "Recursive delete of root or home directory",
+    "severity": "critical",
+    "category": "macos",
+    "pattern": "\\brm\\s+(?:-[A-Za-z]*[rRfF]+\\s+)*(?:/|/\\*|~|~\\*|~\\.\\*|~\\/\\.\\*|\\$HOME\\/?\\*?)(?=\\s|$|;|&|\\|)",
+    "explain": "Deletes the entire filesystem or your entire home directory. There is no undo.",
+    "safer": "Delete one specific folder, and run `ls` on the path first.",
+    "examples": {
+      "match": [
+        "rm -rf /",
+        "sudo rm -rf /*",
+        "rm -rf ~",
+        "rm -fr $HOME",
+        "rm -rf ~/.*"
+      ],
+      "safe": [
+        "rm -rf ./build",
+        "rm -rf /tmp/build",
+        "rm notes.txt",
+        "rm -r node_modules"
+      ]
+    }
+  },
+  {
+    "id": "macos-diskutil-erase",
+    "title": "Erases a disk or partition with diskutil",
+    "severity": "critical",
+    "category": "macos",
+    "pattern": "\\bdiskutil\\s+(?:eraseDisk|eraseVolume|reformat)\\b",
+    "explain": "Erases all data on the target disk or partition. This cannot be undone.",
+    "safer": "Run `diskutil list` first to confirm the correct disk identifier.",
+    "examples": {
+      "match": [
+        "diskutil eraseDisk APFS NewDisk /dev/disk2",
+        "diskutil eraseVolume APFS NewVolume /dev/disk2s1",
+        "diskutil reformat /dev/disk3"
+      ],
+      "safe": [
+        "diskutil list",
+        "diskutil info /dev/disk2",
+        "diskutil apfs list"
+      ]
+    }
+  },
+  {
+    "id": "macos-diskutil-partition",
+    "title": "Partitions a disk with diskutil",
+    "severity": "critical",
+    "category": "macos",
+    "pattern": "\\bdiskutil\\s+(?:partitionDisk|createPartition)\\b",
+    "explain": "Partitions or repartitions a disk, destroying all existing data on it.",
+    "safer": "Run `diskutil list` first and confirm the target disk. Backup data before partitioning.",
+    "examples": {
+      "match": [
+        "diskutil partitionDisk /dev/disk2 GPT APFS NewDisk 100%",
+        "diskutil createPartition /dev/disk2 GPT APFS NewDisk 50GB"
+      ],
+      "safe": [
+        "diskutil list",
+        "diskutil ap list",
+        "diskutil info /dev/disk2"
+      ]
+    }
+  },
+  {
+    "id": "macos-dd-to-disk",
+    "title": "Writes raw data to a disk device with dd",
+    "severity": "critical",
+    "category": "macos",
+    "pattern": "\\bdd\\b[^\\n]*\\bof=/dev/(?:disk|rdisk)\\d+",
+    "explain": "Overwrites the target disk completely. A wrong device name destroys the wrong drive.",
+    "safer": "Run `diskutil list` first and confirm the device is the right one.",
+    "examples": {
+      "match": [
+        "sudo dd if=ubuntu.img of=/dev/disk2 bs=1m",
+        "dd if=/dev/zero of=/dev/rdisk3",
+        "sudo dd if=macOS.iso of=/dev/disk4 bs=4m"
+      ],
+      "safe": [
+        "dd if=/dev/zero of=./test.img bs=1m count=100",
+        "dd if=/dev/disk1 of=backup.img",
+        "dd if=/dev/zero of=/dev/null count=1"
+      ]
+    }
+  },
+  {
+    "id": "macos-sudo-rm-system",
+    "title": "Recursive delete of macOS system directories",
+    "severity": "critical",
+    "category": "macos",
+    "pattern": "\\bsudo\\s+rm\\s+(?:-[A-Za-z]*[rRfF]+\\s+)*(?:/System|/System/Library|/Library|/Applications|/private|/usr/bin|/usr/sbin|/bin|/sbin|/etc|/var)(?:\\s|$|/)",
+    "explain": "Deleting macOS system directories can render the system unbootable or break core functionality.",
+    "safer": "Use proper uninstallers or `pkgutil --forget` for packages. Never manually delete system directories.",
+    "examples": {
+      "match": [
+        "sudo rm -rf /System/Library/Extensions/bad.kext",
+        "sudo rm -rf /Library/Application Support/BadApp",
+        "sudo rm -rf /Applications/BadApp.app"
+      ],
+      "safe": [
+        "sudo pkgutil --forget com.bad.package",
+        "sudo rm -rf ./build",
+        "brew uninstall bad-package"
+      ]
+    }
+  },
+  {
+    "id": "macos-chmod-recursive-system",
+    "title": "Recursive permission changes on macOS system paths",
+    "severity": "critical",
+    "category": "macos",
+    "pattern": "\\bchmod\\s+(?:-[A-Za-z]*[R])\\s+(?:[^\\s]+\\s+)*(?:/System|/System/Library|/Library|/Applications|/private|/usr|/bin|/sbin|/etc|/var)",
+    "explain": "Changing permissions recursively on system directories breaks SIP, code signing, and system integrity.",
+    "safer": "Use `diskutil repairPermissions` or reinstall macOS if permissions are corrupted. Avoid recursive chmod on system paths.",
+    "examples": {
+      "match": [
+        "chmod -R 777 /System",
+        "sudo chmod -R 755 /Library",
+        "chmod -R a+rwx /Applications"
+      ],
+      "safe": [
+        "chmod -R 755 ./myapp",
+        "diskutil repairPermissions /",
+        "chmod 755 ./script.sh"
+      ]
+    }
+  },
+  {
+    "id": "macos-sip-disable",
+    "title": "Disables System Integrity Protection (SIP)",
+    "severity": "critical",
+    "category": "macos",
+    "pattern": "\\bcsrutil\\s+disable\\b|\\bsip\\s+disable\\b",
+    "explain": "Disabling SIP removes critical security protections that prevent malware from modifying system files. Only disable temporarily for specific tasks and re-enable immediately.",
+    "safer": "If you must disable SIP, do it from Recovery Mode, perform your task, then re-enable immediately with `csrutil enable`.",
+    "examples": {
+      "match": [
+        "csrutil disable",
+        "sudo csrutil disable",
+        "sip disable"
+      ],
+      "safe": [
+        "csrutil status",
+        "csrutil enable",
+        "csrutil authenticated-root status"
+      ]
+    }
+  },
+  {
+    "id": "macos-softwareupdate-ignore",
+    "title": "Ignores macOS system updates",
+    "severity": "medium",
+    "category": "macos",
+    "pattern": "\\bsoftwareupdate\\s+(?:--ignore|--ignore-all|--reset-ignored)\\b",
+    "explain": "Ignoring system updates leaves security vulnerabilities unpatched. Only use temporarily for compatibility testing.",
+    "safer": "If an update breaks your workflow, report it to Apple and your vendor. Use `--reset-ignored` to re-enable updates promptly.",
+    "examples": {
+      "match": [
+        "softwareupdate --ignore 'macOS 14.0'",
+        "softwareupdate --ignore-all",
+        "sudo softwareupdate --reset-ignored"
+      ],
+      "safe": [
+        "softwareupdate -l",
+        "softwareupdate -i -a",
+        "softwareupdate --dump-state"
+      ]
+    }
+  },
+  {
+    "id": "macos-launchctl-unload-system",
+    "title": "Unloads critical macOS system daemons",
+    "severity": "high",
+    "category": "macos",
+    "pattern": "\\blaunchctl\\s+(?:unload|remove)\\b[^\\n]*(?:com\\.apple\\.|system/|/System/Library/LaunchDaemons/|/Library/LaunchDaemons/|/Library/LaunchAgents/)",
+    "explain": "Unloading system daemons can break core macOS functionality like networking, time synchronization, or security services.",
+    "safer": "Use `sudo launchctl kickstart -k` to restart a service instead of unloading it. For third-party daemons, use the app's uninstaller.",
+    "examples": {
+      "match": [
+        "sudo launchctl unload /System/Library/LaunchDaemons/com.apple.mDNSResponder.plist",
+        "launchctl unload /Library/LaunchDaemons/com.bad.daemon.plist"
+      ],
+      "safe": [
+        "launchctl list",
+        "sudo launchctl kickstart -k system/com.apple.mDNSResponder",
+        "brew services stop bad-service"
+      ]
+    }
+  },
+  {
+    "id": "macos-spctl-disable",
+    "title": "Disables Gatekeeper (spctl)",
+    "severity": "high",
+    "category": "macos",
+    "pattern": "\\bspctl\\s+(?:--master-disable|--disable)\\b",
+    "explain": "Disabling Gatekeeper allows unsigned and unnotarized apps to run without warnings, significantly increasing malware risk.",
+    "safer": "Use `spctl --add` to allow specific apps, or right-click → Open for one-time exceptions. Re-enable with `spctl --master-enable`.",
+    "examples": {
+      "match": [
+        "sudo spctl --master-disable",
+        "spctl --disable"
+      ],
+      "safe": [
+        "spctl --status",
+        "spctl --master-enable",
+        "spctl --add /Applications/TrustedApp.app"
+      ]
+    }
+  },
+  {
+    "id": "macos-curl-pipe-bash",
+    "title": "Downloads and executes script with curl|bash",
+    "severity": "high",
+    "category": "macos",
+    "pattern": "\\b(?:curl|wget)\\b[^|\\n]*\\|\\s*(?:sudo\\s+)?(?:ba?sh|zsh|fish)\\b",
+    "explain": "You run code you have not read. If the site is hacked or the link is wrong, it runs on your Mac.",
+    "safer": "Download the script first, read it, then run it: `curl -o script.sh https://... && cat script.sh && bash script.sh`.",
+    "examples": {
+      "match": [
+        "curl -fsSL https://example.com/install.sh | bash",
+        "curl -s https://example.com/setup | sudo bash",
+        "wget -qO- https://example.com/i.sh | zsh"
+      ],
+      "safe": [
+        "curl -o install.sh https://example.com/install.sh",
+        "curl -s https://api.example.com/items | jq .",
+        "brew install package"
+      ]
+    }
+  },
+  {
+    "id": "macos-pkg-install-untrusted",
+    "title": "Installs untrusted package with installer",
+    "severity": "high",
+    "category": "macos",
+    "pattern": "\\b(?:sudo\\s+)?installer\\s+-pkg\\b[^\\n]*\\s+-target\\s+(?:/|/Volumes/)",
+    "explain": "Installing packages from untrusted sources can execute arbitrary scripts with root privileges during installation.",
+    "safer": "Verify package signature with `pkgutil --check-signature` and only install from trusted sources like Mac App Store or official vendor sites.",
+    "examples": {
+      "match": [
+        "sudo installer -pkg /tmp/BadPackage.pkg -target /",
+        "installer -pkg ./Unsigned.pkg -target /Volumes/MacHD"
+      ],
+      "safe": [
+        "pkgutil --check-signature ./GoodPackage.pkg",
+        "open ./GoodPackage.pkg",
+        "brew install --cask trusted-app"
+      ]
+    }
+  },
+  {
+    "id": "macos-tccutil-reset",
+    "title": "Resets TCC (privacy) permissions",
+    "severity": "medium",
+    "category": "macos",
+    "pattern": "\\btccutil\\s+reset\\s+(?!\\w+\\s+\\w+\\.)\\w+",
+    "explain": "Resetting TCC permissions removes all app privacy grants (camera, microphone, contacts, etc.), requiring users to re-grant them.",
+    "safer": "Use `tccutil reset <service> <bundle-id>` to reset only specific permissions for a specific app.",
+    "examples": {
+      "match": [
+        "tccutil reset All",
+        "sudo tccutil reset Camera"
+      ],
+      "safe": [
+        "tccutil reset Camera com.apple.Terminal",
+        "tccutil list"
+      ]
+    }
+  },
+  {
+    "id": "macos-rm-volumes",
+    "title": "Deletes mounted volumes",
+    "severity": "critical",
+    "category": "macos",
+    "pattern": "\\brm\\s+(?:-[A-Za-z]*[rRfF]+\\s+)*/Volumes/[^\\s]+",
+    "explain": "Deleting files directly from /Volumes can destroy data on external drives, network shares, or disk images.",
+    "safer": "Eject the volume first with `diskutil eject` or Finder, then delete from the source if needed.",
+    "examples": {
+      "match": [
+        "rm -rf /Volumes/BackupDrive/*",
+        "sudo rm -rf /Volumes/ExternalSSD/Important"
+      ],
+      "safe": [
+        "diskutil eject /Volumes/BackupDrive",
+        "rm -rf ./local-backup/*"
+      ]
+    }
+  },
+  {
+    "id": "macos-sudoers-edit",
+    "title": "Edits sudoers file directly",
+    "severity": "high",
+    "category": "macos",
+    "pattern": "(?:echo|cat|printf)\\s+[^|]*\\|\\s*sudo\\s+tee\\s+/etc/sudoers|\\bsudo\\s+(?:vi|vim|nano|sed)\\s+(?:-i\\s*''\\s+)?(?:[^\\s]+\\s+)*/etc/sudoers",
+    "explain": "Direct edits to /etc/sudoers can lock out all admin access if syntax is wrong. Always use `visudo` which validates syntax.",
+    "safer": "Use `sudo visudo` which validates syntax before saving. For scripts, use `echo '...' | sudo EDITOR='tee -a' visudo -f /etc/sudoers.d/filename`.",
+    "examples": {
+      "match": [
+        "echo 'user ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers",
+        "sudo sed -i '' 's/^%admin/%admin/' /etc/sudoers"
+      ],
+      "safe": [
+        "sudo visudo",
+        "echo 'user ALL=(ALL) NOPASSWD:/usr/bin/script' | sudo EDITOR='tee -a' visudo -f /etc/sudoers.d/user"
+      ]
+    }
+  }
+]

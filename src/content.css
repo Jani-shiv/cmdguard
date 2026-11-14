@@ -48,3 +48,102 @@
 .cmdguard-report:hover { opacity: 1; }
 
 pre.cmdguard-flagged { outline: 2px solid #ea580c; outline-offset: 2px; border-radius: 6px; }
+
+/* Copy modal */
+.cmdguard-copy-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.cmdguard-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.cmdguard-modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: color-mix(in srgb, var(--cg-accent) 12%, Canvas);
+  border: 1px solid var(--cg-accent);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  padding: 16px;
+  box-sizing: border-box;
+}
+.cmdguard-sev-critical .cmdguard-modal-box { --cg-accent: #dc2626; }
+.cmdguard-sev-high .cmdguard-modal-box     { --cg-accent: #ea580c; }
+.cmdguard-sev-medium .cmdguard-modal-box   { --cg-accent: #ca8a04; }
+.cmdguard-sev-low .cmdguard-modal-box      { --cg-accent: #2563eb; }
+
+.cmdguard-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--cg-accent) 30%, transparent);
+}
+.cmdguard-modal-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cg-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.cmdguard-modal-title { font-weight: 600; font-size: 15px; }
+
+.cmdguard-modal-list { margin: 0; padding: 0; list-style: none; }
+.cmdguard-modal-item { margin: 8px 0 0; padding-left: 8px; border-left: 3px solid var(--cg-accent); }
+.cmdguard-modal-item .cmdguard-modal-title { font-weight: 700; font-size: 13px; }
+.cmdguard-modal-explain { font-size: 12px; opacity: .9; }
+.cmdguard-modal-snippet {
+  display: block;
+  margin-top: 4px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: rgba(127, 127, 127, .18);
+  font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.cmdguard-modal-safer { margin-top: 4px; font-size: 12px; }
+.cmdguard-modal-safer strong { font-weight: 700; }
+
+.cmdguard-modal-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--cg-accent) 30%, transparent);
+}
+.cmdguard-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font: 13px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.05s;
+}
+.cmdguard-btn:hover { opacity: 0.85; }
+.cmdguard-btn:active { transform: scale(0.98); }
+.cmdguard-btn:focus-visible { outline: 2px solid var(--cg-accent); outline-offset: 2px; }
+.cmdguard-btn-cancel {
+  background: color-mix(in srgb, var(--cg-accent) 20%, transparent);
+  color: inherit;
+  border: 1px solid var(--cg-accent);
+}
+.cmdguard-btn-copy {
+  background: var(--cg-accent);
+  color: #fff;
+  font-weight: 600;
+}

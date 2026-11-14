@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; }
+body { width: 300px; margin: 0; padding: 14px; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1 { margin: 0 0 4px; font-size: 16px; }
+.tag { margin: 0 0 12px; opacity: .75; }
+.row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; cursor: pointer; }
+.col { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+select { padding: 6px; font: inherit; }
+.foot { margin: 0; font-size: 12px; opacity: .8; }

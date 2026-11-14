@@ -7,8 +7,10 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "build": "node scripts/build-rules.js",
+    "build:firefox": "node scripts/build-firefox.js",
     "test": "node --test",
-    "check": "npm run build && npm test"
+    "check": "npm run build && npm test",
+    "check:all": "npm run build && npm run build:firefox && npm test"
   },
   "keywords": ["chrome-extension", "security", "devops", "ai", "chatgpt", "claude", "shell", "safety"]
 }

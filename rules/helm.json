@@ -1,0 +1,212 @@
+[
+  {
+    "id": "helm-uninstall-release",
+    "title": "Uninstalls a Helm release",
+    "severity": "high",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+uninstall\\b(?!\\s.*?--dry-run\\b)",
+    "explain": "Removes a release and all its resources from the cluster. This action cannot be easily undone.",
+    "safer": "Use `helm uninstall` with `--dry-run` first to see what will be removed, or keep the release for rollback.",
+    "examples": {
+      "match": [
+        "helm uninstall my-release",
+        "helm uninstall my-release --namespace production"
+      ],
+      "safe": [
+        "helm uninstall my-release --dry-run",
+        "helm status my-release",
+        "helm list"
+      ]
+    }
+  },
+  {
+    "id": "helm-uninstall-all",
+    "title": "Uninstalls all Helm releases in a namespace",
+    "severity": "critical",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+uninstall\\b[^\\n]*\\s--all\\b",
+    "explain": "Removes all releases in the specified namespace, potentially destroying all applications.",
+    "safer": "List releases first with `helm list --all-namespaces`, then uninstall specific releases.",
+    "examples": {
+      "match": [
+        "helm uninstall --all --namespace production",
+        "helm uninstall --all -A"
+      ],
+      "safe": [
+        "helm list --all-namespaces",
+        "helm uninstall specific-release --namespace production"
+      ]
+    }
+  },
+  {
+    "id": "helm-upgrade-force",
+    "title": "Forces Helm upgrade without waiting",
+    "severity": "high",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+upgrade\\b[^\\n]*\\s--force\\b",
+    "explain": "Forces upgrade even if the release is in a failed state, which can cause inconsistent state.",
+    "safer": "Use `helm rollback` to a known good revision, then upgrade normally.",
+    "examples": {
+      "match": [
+        "helm upgrade my-release ./chart --force",
+        "helm upgrade my-release ./chart --force --wait"
+      ],
+      "safe": [
+        "helm upgrade my-release ./chart --wait",
+        "helm rollback my-release 3"
+      ]
+    }
+  },
+  {
+    "id": "helm-upgrade-reset-values",
+    "title": "Resets Helm values to chart defaults",
+    "severity": "medium",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+upgrade\\b[^\\n]*\\s--reset-values\\b",
+    "explain": "Discards all custom values and resets to chart defaults, losing your configuration.",
+    "safer": "Use `--reuse-values` to keep custom values, or explicitly pass your values file.",
+    "examples": {
+      "match": [
+        "helm upgrade my-release ./chart --reset-values",
+        "helm upgrade my-release ./chart --reset-values --reuse-values"
+      ],
+      "safe": [
+        "helm upgrade my-release ./chart --reuse-values",
+        "helm upgrade my-release ./chart -f values.yaml"
+      ]
+    }
+  },
+  {
+    "id": "helm-install-replace",
+    "title": "Replaces existing release with helm install",
+    "severity": "high",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+install\\b[^\\n]*\\s--replace\\b",
+    "explain": "Replaces an existing release, which can destroy resources managed by the old release.",
+    "safer": "Use `helm upgrade` for existing releases, or uninstall first if replacement is intended.",
+    "examples": {
+      "match": [
+        "helm install my-release ./chart --replace",
+        "helm install my-release ./chart --replace --namespace prod"
+      ],
+      "safe": [
+        "helm upgrade my-release ./chart --install",
+        "helm install new-release ./chart"
+      ]
+    }
+  },
+  {
+    "id": "helm-dependency-update-force",
+    "title": "Force updates Helm chart dependencies",
+    "severity": "medium",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+dependency\\s+update\\b[^\\n]*\\s--force\\b",
+    "explain": "Forces dependency updates which can pull in breaking changes from chart dependencies.",
+    "safer": "Review dependency changes with `helm dependency list` and update selectively.",
+    "examples": {
+      "match": [
+        "helm dependency update ./chart --force",
+        "helm dependency update . --force"
+      ],
+      "safe": [
+        "helm dependency update ./chart",
+        "helm dependency list ./chart"
+      ]
+    }
+  },
+  {
+    "id": "helm-template-show-secrets",
+    "title": "Renders Helm templates showing secrets",
+    "severity": "medium",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+template\\b[^\\n]*\\s--show-only\\b[^\\n]*(?:Secret|secret)",
+    "explain": "Outputs rendered templates including secret values, which can expose sensitive data.",
+    "safer": "Use `helm template` without --show-only for secrets, or pipe to a file with restricted permissions.",
+    "examples": {
+      "match": [
+        "helm template my-release ./chart --show-only Secret",
+        "helm template ./chart --show-only secrets"
+      ],
+      "safe": [
+        "helm template my-release ./chart",
+        "helm template ./chart --output-dir ./rendered"
+      ]
+    }
+  },
+  {
+    "id": "helm-rollback-zero",
+    "title": "Rolls back to revision 0 (deletes release)",
+    "severity": "critical",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+rollback\\b[^\\n]*\\s0\\b",
+    "explain": "Rolling back to revision 0 deletes the release entirely, same as uninstall.",
+    "safer": "Roll back to a specific positive revision number, e.g., `helm rollback my-release 1`.",
+    "examples": {
+      "match": [
+        "helm rollback my-release 0",
+        "helm rollback my-release 0 --namespace prod"
+      ],
+      "safe": [
+        "helm rollback my-release 1",
+        "helm history my-release"
+      ]
+    }
+  },
+  {
+    "id": "helm-push-oci-registry",
+    "title": "Pushes Helm chart to OCI registry",
+    "severity": "medium",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+push\\b[^\\n]*oci://",
+    "explain": "Pushes a chart to a remote OCI registry. Ensure you're pushing to the correct registry and the chart is reviewed.",
+    "safer": "Verify chart contents with `helm package` and `helm show all` before pushing.",
+    "examples": {
+      "match": [
+        "helm push my-chart-1.0.0.tgz oci://registry.example.com/charts",
+        "helm push ./chart oci://ghcr.io/user/charts"
+      ],
+      "safe": [
+        "helm package ./chart",
+        "helm show all ./chart"
+      ]
+    }
+  },
+  {
+    "id": "helm-plugin-install-unverified",
+    "title": "Installs unverified Helm plugin",
+    "severity": "medium",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+plugin\\s+install\\b[^\\n]*https?://(?!github\\.com/helm/)",
+    "explain": "Installs a plugin from a remote URL without verification. Malicious plugins can execute arbitrary code.",
+    "safer": "Install plugins from the official Helm plugin index or verify the source code first.",
+    "examples": {
+      "match": [
+        "helm plugin install https://github.com/user/helm-plugin",
+        "helm plugin install https://example.com/plugin.tar.gz"
+      ],
+      "safe": [
+        "helm plugin install https://github.com/helm/helm-secrets",
+        "helm plugin list"
+      ]
+    }
+  },
+  {
+    "id": "helm-verify-fail",
+    "title": "Ignores Helm chart verification failure",
+    "severity": "high",
+    "category": "helm",
+    "pattern": "\\bhelm\\s+(?:install|upgrade)\\b[^\\n]*\\s--verify\\b[^\\n]*\\s--skip-crds\\b",
+    "explain": "Skips CRD validation when verifying chart signatures, which can allow tampered charts to be installed.",
+    "safer": "Always verify charts with `--verify` and don't skip CRD validation unless absolutely necessary.",
+    "examples": {
+      "match": [
+        "helm install my-release ./chart --verify --skip-crds",
+        "helm upgrade my-release ./chart --verify --skip-crds"
+      ],
+      "safe": [
+        "helm install my-release ./chart --verify",
+        "helm verify ./chart-1.0.0.tgz"
+      ]
+    }
+  }
+]

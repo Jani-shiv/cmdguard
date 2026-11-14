@@ -1,0 +1,2248 @@
+
+> cmdguard@0.2.0 test
+> node --test
+
+TAP version 13
+# Subtest: toLogicalLines joins backslash continuations
+ok 1 - toLogicalLines joins backslash continuations
+  ---
+  duration_ms: 2.176
+  ...
+# Subtest: toLogicalLines strips prompts and ignores comments and blanks
+ok 2 - toLogicalLines strips prompts and ignores comments and blanks
+  ---
+  duration_ms: 0.3767
+  ...
+# Subtest: comments mentioning dangerous commands are not flagged
+ok 3 - comments mentioning dangerous commands are not flagged
+  ---
+  duration_ms: 12.8332
+  ...
+# Subtest: prompt prefix does not hide a dangerous command
+ok 4 - prompt prefix does not hide a dangerous command
+  ---
+  duration_ms: 26.8298
+  ...
+# Subtest: multi-line commands are detected after joining
+ok 5 - multi-line commands are detected after joining
+  ---
+  duration_ms: 0.3962
+  ...
+# Subtest: findings are sorted by severity, highest first
+ok 6 - findings are sorted by severity, highest first
+  ---
+  duration_ms: 0.3441
+  ...
+# Subtest: minSeverity filters out lower findings
+ok 7 - minSeverity filters out lower findings
+  ---
+  duration_ms: 0.3673
+  ...
+# Subtest: each rule is reported once even if several lines match
+ok 8 - each rule is reported once even if several lines match
+  ---
+  duration_ms: 0.2427
+  ...
+# Subtest: block-scope SQL rules understand multi-line statements
+ok 9 - block-scope SQL rules understand multi-line statements
+  ---
+  duration_ms: 0.7247
+  ...
+# Subtest: empty and non-string input is safe
+ok 10 - empty and non-string input is safe
+  ---
+  duration_ms: 0.6196
+  ...
+# Subtest: invalid rule patterns are skipped, not thrown
+ok 11 - invalid rule patterns are skipped, not thrown
+  ---
+  duration_ms: 0.3589
+  ...
+# Subtest: typical safe developer snippets produce no findings
+ok 12 - typical safe developer snippets produce no findings
+  ---
+  duration_ms: 1.4481
+  ...
+# Subtest: ansible.json: is a non-empty array
+ok 13 - ansible.json: is a non-empty array
+  ---
+  duration_ms: 9.2741
+  ...
+# Subtest: ansible-shell-command: schema
+ok 14 - ansible-shell-command: schema
+  ---
+  duration_ms: 0.708
+  ...
+# Subtest: ansible-shell-command: examples behave
+ok 15 - ansible-shell-command: examples behave
+  ---
+  duration_ms: 1.0738
+  ...
+# Subtest: ansible-shell-command: fast on adversarial input (ReDoS guard)
+ok 16 - ansible-shell-command: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 39.9338
+  ...
+# Subtest: ansible-become-root: schema
+ok 17 - ansible-become-root: schema
+  ---
+  duration_ms: 0.3386
+  ...
+# Subtest: ansible-become-root: examples behave
+ok 18 - ansible-become-root: examples behave
+  ---
+  duration_ms: 0.8667
+  ...
+# Subtest: ansible-become-root: fast on adversarial input (ReDoS guard)
+ok 19 - ansible-become-root: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.4979
+  ...
+# Subtest: ansible-raw-module: schema
+ok 20 - ansible-raw-module: schema
+  ---
+  duration_ms: 0.1507
+  ...
+# Subtest: ansible-raw-module: examples behave
+ok 21 - ansible-raw-module: examples behave
+  ---
+  duration_ms: 0.5819
+  ...
+# Subtest: ansible-raw-module: fast on adversarial input (ReDoS guard)
+ok 22 - ansible-raw-module: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 35.088
+  ...
+# Subtest: ansible-lineinfile-dangerous: schema
+ok 23 - ansible-lineinfile-dangerous: schema
+  ---
+  duration_ms: 0.2807
+  ...
+# Subtest: ansible-lineinfile-dangerous: examples behave
+ok 24 - ansible-lineinfile-dangerous: examples behave
+  ---
+  duration_ms: 0.4674
+  ...
+# Subtest: ansible-lineinfile-dangerous: fast on adversarial input (ReDoS guard)
+ok 25 - ansible-lineinfile-dangerous: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 37.3055
+  ...
+# Subtest: ansible-copy-ssh-keys: schema
+ok 26 - ansible-copy-ssh-keys: schema
+  ---
+  duration_ms: 0.2815
+  ...
+# Subtest: ansible-copy-ssh-keys: examples behave
+ok 27 - ansible-copy-ssh-keys: examples behave
+  ---
+  duration_ms: 0.4163
+  ...
+# Subtest: ansible-copy-ssh-keys: fast on adversarial input (ReDoS guard)
+ok 28 - ansible-copy-ssh-keys: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.254
+  ...
+# Subtest: ansible-pip-install-root: schema
+ok 29 - ansible-pip-install-root: schema
+  ---
+  duration_ms: 0.1758
+  ...
+# Subtest: ansible-pip-install-root: examples behave
+ok 30 - ansible-pip-install-root: examples behave
+  ---
+  duration_ms: 0.6363
+  ...
+# Subtest: ansible-pip-install-root: fast on adversarial input (ReDoS guard)
+ok 31 - ansible-pip-install-root: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.2583
+  ...
+# Subtest: ansible-apt-upgrade-all: schema
+ok 32 - ansible-apt-upgrade-all: schema
+  ---
+  duration_ms: 0.1779
+  ...
+# Subtest: ansible-apt-upgrade-all: examples behave
+ok 33 - ansible-apt-upgrade-all: examples behave
+  ---
+  duration_ms: 0.451
+  ...
+# Subtest: ansible-apt-upgrade-all: fast on adversarial input (ReDoS guard)
+ok 34 - ansible-apt-upgrade-all: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.0681
+  ...
+# Subtest: ansible-git-force-push: schema
+ok 35 - ansible-git-force-push: schema
+  ---
+  duration_ms: 0.1289
+  ...
+# Subtest: ansible-git-force-push: examples behave
+ok 36 - ansible-git-force-push: examples behave
+  ---
+  duration_ms: 1.8164
+  ...
+# Subtest: ansible-git-force-push: fast on adversarial input (ReDoS guard)
+ok 37 - ansible-git-force-push: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.0735
+  ...
+# Subtest: ansible-docker-privileged: schema
+ok 38 - ansible-docker-privileged: schema
+  ---
+  duration_ms: 0.1139
+  ...
+# Subtest: ansible-docker-privileged: examples behave
+ok 39 - ansible-docker-privileged: examples behave
+  ---
+  duration_ms: 0.2868
+  ...
+# Subtest: ansible-docker-privileged: fast on adversarial input (ReDoS guard)
+ok 40 - ansible-docker-privileged: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.2417
+  ...
+# Subtest: ansible-k8s-delete-all: schema
+ok 41 - ansible-k8s-delete-all: schema
+  ---
+  duration_ms: 0.1355
+  ...
+# Subtest: ansible-k8s-delete-all: examples behave
+ok 42 - ansible-k8s-delete-all: examples behave
+  ---
+  duration_ms: 0.5304
+  ...
+# Subtest: ansible-k8s-delete-all: fast on adversarial input (ReDoS guard)
+ok 43 - ansible-k8s-delete-all: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 40.3761
+  ...
+# Subtest: ansible-community-kubernetes-apply-remote: schema
+ok 44 - ansible-community-kubernetes-apply-remote: schema
+  ---
+  duration_ms: 0.1136
+  ...
+# Subtest: ansible-community-kubernetes-apply-remote: examples behave
+ok 45 - ansible-community-kubernetes-apply-remote: examples behave
+  ---
+  duration_ms: 0.2796
+  ...
+# Subtest: ansible-community-kubernetes-apply-remote: fast on adversarial input (ReDoS guard)
+ok 46 - ansible-community-kubernetes-apply-remote: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 35.079
+  ...
+# Subtest: ansible-terraform-destroy: schema
+ok 47 - ansible-terraform-destroy: schema
+  ---
+  duration_ms: 0.2214
+  ...
+# Subtest: ansible-terraform-destroy: examples behave
+ok 48 - ansible-terraform-destroy: examples behave
+  ---
+  duration_ms: 0.7294
+  ...
+# Subtest: ansible-terraform-destroy: fast on adversarial input (ReDoS guard)
+ok 49 - ansible-terraform-destroy: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 41.1608
+  ...
+# Subtest: ansible-firewall-disable: schema
+ok 50 - ansible-firewall-disable: schema
+  ---
+  duration_ms: 0.1478
+  ...
+# Subtest: ansible-firewall-disable: examples behave
+ok 51 - ansible-firewall-disable: examples behave
+  ---
+  duration_ms: 0.4462
+  ...
+# Subtest: ansible-firewall-disable: fast on adversarial input (ReDoS guard)
+ok 52 - ansible-firewall-disable: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.3088
+  ...
+# Subtest: ansible-selinux-disable: schema
+ok 53 - ansible-selinux-disable: schema
+  ---
+  duration_ms: 0.1056
+  ...
+# Subtest: ansible-selinux-disable: examples behave
+ok 54 - ansible-selinux-disable: examples behave
+  ---
+  duration_ms: 0.3008
+  ...
+# Subtest: ansible-selinux-disable: fast on adversarial input (ReDoS guard)
+ok 55 - ansible-selinux-disable: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.0641
+  ...
+# Subtest: ansible-reboot-immediate: schema
+ok 56 - ansible-reboot-immediate: schema
+  ---
+  duration_ms: 0.1571
+  ...
+# Subtest: ansible-reboot-immediate: examples behave
+ok 57 - ansible-reboot-immediate: examples behave
+  ---
+  duration_ms: 0.2454
+  ...
+# Subtest: ansible-reboot-immediate: fast on adversarial input (ReDoS guard)
+ok 58 - ansible-reboot-immediate: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.1367
+  ...
+# Subtest: ansible-debug-secrets: schema
+ok 59 - ansible-debug-secrets: schema
+  ---
+  duration_ms: 0.1714
+  ...
+# Subtest: ansible-debug-secrets: examples behave
+ok 60 - ansible-debug-secrets: examples behave
+  ---
+  duration_ms: 1.3589
+  ...
+# Subtest: ansible-debug-secrets: fast on adversarial input (ReDoS guard)
+ok 61 - ansible-debug-secrets: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.7091
+  ...
+# Subtest: ansible-no-log-missing: schema
+ok 62 - ansible-no-log-missing: schema
+  ---
+  duration_ms: 0.1508
+  ...
+# Subtest: ansible-no-log-missing: examples behave
+ok 63 - ansible-no-log-missing: examples behave
+  ---
+  duration_ms: 1.0891
+  ...
+# Subtest: ansible-no-log-missing: fast on adversarial input (ReDoS guard)
+ok 64 - ansible-no-log-missing: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.8451
+  ...
+# Subtest: cloud.json: is a non-empty array
+ok 65 - cloud.json: is a non-empty array
+  ---
+  duration_ms: 0.084
+  ...
+# Subtest: cloud-terraform-destroy: schema
+ok 66 - cloud-terraform-destroy: schema
+  ---
+  duration_ms: 0.1211
+  ...
+# Subtest: cloud-terraform-destroy: examples behave
+ok 67 - cloud-terraform-destroy: examples behave
+  ---
+  duration_ms: 0.2466
+  ...
+# Subtest: cloud-terraform-destroy: fast on adversarial input (ReDoS guard)
+ok 68 - cloud-terraform-destroy: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 37.7254
+  ...
+# Subtest: cloud-terraform-auto-approve: schema
+ok 69 - cloud-terraform-auto-approve: schema
+  ---
+  duration_ms: 0.1144
+  ...
+# Subtest: cloud-terraform-auto-approve: examples behave
+ok 70 - cloud-terraform-auto-approve: examples behave
+  ---
+  duration_ms: 0.2931
+  ...
+# Subtest: cloud-terraform-auto-approve: fast on adversarial input (ReDoS guard)
+ok 71 - cloud-terraform-auto-approve: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.9746
+  ...
+# Subtest: cloud-aws-s3-delete: schema
+ok 72 - cloud-aws-s3-delete: schema
+  ---
+  duration_ms: 0.1462
+  ...
+# Subtest: cloud-aws-s3-delete: examples behave
+ok 73 - cloud-aws-s3-delete: examples behave
+  ---
+  duration_ms: 0.294
+  ...
+# Subtest: cloud-aws-s3-delete: fast on adversarial input (ReDoS guard)
+ok 74 - cloud-aws-s3-delete: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.18
+  ...
+# Subtest: cloud-aws-public-acl: schema
+ok 75 - cloud-aws-public-acl: schema
+  ---
+  duration_ms: 0.108
+  ...
+# Subtest: cloud-aws-public-acl: examples behave
+ok 76 - cloud-aws-public-acl: examples behave
+  ---
+  duration_ms: 0.2539
+  ...
+# Subtest: cloud-aws-public-acl: fast on adversarial input (ReDoS guard)
+ok 77 - cloud-aws-public-acl: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 35.3283
+  ...
+# Subtest: cloud-aws-open-security-group: schema
+ok 78 - cloud-aws-open-security-group: schema
+  ---
+  duration_ms: 0.1117
+  ...
+# Subtest: cloud-aws-open-security-group: examples behave
+ok 79 - cloud-aws-open-security-group: examples behave
+  ---
+  duration_ms: 0.2128
+  ...
+# Subtest: cloud-aws-open-security-group: fast on adversarial input (ReDoS guard)
+ok 80 - cloud-aws-open-security-group: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 35.0729
+  ...
+# Subtest: cloud-delete-project-or-group: schema
+ok 81 - cloud-delete-project-or-group: schema
+  ---
+  duration_ms: 0.1174
+  ...
+# Subtest: cloud-delete-project-or-group: examples behave
+ok 82 - cloud-delete-project-or-group: examples behave
+  ---
+  duration_ms: 0.3272
+  ...
+# Subtest: cloud-delete-project-or-group: fast on adversarial input (ReDoS guard)
+ok 83 - cloud-delete-project-or-group: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.8057
+  ...
+# Subtest: cloud-gsutil-recursive-delete: schema
+ok 84 - cloud-gsutil-recursive-delete: schema
+  ---
+  duration_ms: 0.1144
+  ...
+# Subtest: cloud-gsutil-recursive-delete: examples behave
+ok 85 - cloud-gsutil-recursive-delete: examples behave
+  ---
+  duration_ms: 0.2456
+  ...
+# Subtest: cloud-gsutil-recursive-delete: fast on adversarial input (ReDoS guard)
+ok 86 - cloud-gsutil-recursive-delete: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.6734
+  ...
+# Subtest: cloud-aws-terminate-instances: schema
+ok 87 - cloud-aws-terminate-instances: schema
+  ---
+  duration_ms: 0.1116
+  ...
+# Subtest: cloud-aws-terminate-instances: examples behave
+ok 88 - cloud-aws-terminate-instances: examples behave
+  ---
+  duration_ms: 0.2009
+  ...
+# Subtest: cloud-aws-terminate-instances: fast on adversarial input (ReDoS guard)
+ok 89 - cloud-aws-terminate-instances: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.2442
+  ...
+# Subtest: cloud-aws-rds-delete-no-snapshot: schema
+ok 90 - cloud-aws-rds-delete-no-snapshot: schema
+  ---
+  duration_ms: 0.1179
+  ...
+# Subtest: cloud-aws-rds-delete-no-snapshot: examples behave
+ok 91 - cloud-aws-rds-delete-no-snapshot: examples behave
+  ---
+  duration_ms: 0.2329
+  ...
+# Subtest: cloud-aws-rds-delete-no-snapshot: fast on adversarial input (ReDoS guard)
+ok 92 - cloud-aws-rds-delete-no-snapshot: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7235
+  ...
+# Subtest: database.json: is a non-empty array
+ok 93 - database.json: is a non-empty array
+  ---
+  duration_ms: 0.0713
+  ...
+# Subtest: database-drop: schema
+ok 94 - database-drop: schema
+  ---
+  duration_ms: 0.0806
+  ...
+# Subtest: database-drop: examples behave
+ok 95 - database-drop: examples behave
+  ---
+  duration_ms: 0.2514
+  ...
+# Subtest: database-drop: fast on adversarial input (ReDoS guard)
+ok 96 - database-drop: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 38.2193
+  ...
+# Subtest: database-truncate: schema
+ok 97 - database-truncate: schema
+  ---
+  duration_ms: 0.1172
+  ...
+# Subtest: database-truncate: examples behave
+ok 98 - database-truncate: examples behave
+  ---
+  duration_ms: 0.2865
+  ...
+# Subtest: database-truncate: fast on adversarial input (ReDoS guard)
+ok 99 - database-truncate: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.3931
+  ...
+# Subtest: database-delete-without-where: schema
+ok 100 - database-delete-without-where: schema
+  ---
+  duration_ms: 0.1106
+  ...
+# Subtest: database-delete-without-where: examples behave
+ok 101 - database-delete-without-where: examples behave
+  ---
+  duration_ms: 0.3641
+  ...
+# Subtest: database-delete-without-where: fast on adversarial input (ReDoS guard)
+ok 102 - database-delete-without-where: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8159
+  ...
+# Subtest: database-update-without-where: schema
+ok 103 - database-update-without-where: schema
+  ---
+  duration_ms: 0.0987
+  ...
+# Subtest: database-update-without-where: examples behave
+ok 104 - database-update-without-where: examples behave
+  ---
+  duration_ms: 0.2893
+  ...
+# Subtest: database-update-without-where: fast on adversarial input (ReDoS guard)
+ok 105 - database-update-without-where: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.3185
+  ...
+# Subtest: database-redis-flush: schema
+ok 106 - database-redis-flush: schema
+  ---
+  duration_ms: 0.1019
+  ...
+# Subtest: database-redis-flush: examples behave
+ok 107 - database-redis-flush: examples behave
+  ---
+  duration_ms: 0.2006
+  ...
+# Subtest: database-redis-flush: fast on adversarial input (ReDoS guard)
+ok 108 - database-redis-flush: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8664
+  ...
+# Subtest: database-mongo-drop: schema
+ok 109 - database-mongo-drop: schema
+  ---
+  duration_ms: 0.1254
+  ...
+# Subtest: database-mongo-drop: examples behave
+ok 110 - database-mongo-drop: examples behave
+  ---
+  duration_ms: 0.2383
+  ...
+# Subtest: database-mongo-drop: fast on adversarial input (ReDoS guard)
+ok 111 - database-mongo-drop: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8123
+  ...
+# Subtest: database-grant-all-everything: schema
+ok 112 - database-grant-all-everything: schema
+  ---
+  duration_ms: 0.1197
+  ...
+# Subtest: database-grant-all-everything: examples behave
+ok 113 - database-grant-all-everything: examples behave
+  ---
+  duration_ms: 0.2717
+  ...
+# Subtest: database-grant-all-everything: fast on adversarial input (ReDoS guard)
+ok 114 - database-grant-all-everything: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.24
+  ...
+# Subtest: database-postgres-dropdb: schema
+ok 115 - database-postgres-dropdb: schema
+  ---
+  duration_ms: 0.121
+  ...
+# Subtest: database-postgres-dropdb: examples behave
+ok 116 - database-postgres-dropdb: examples behave
+  ---
+  duration_ms: 0.284
+  ...
+# Subtest: database-postgres-dropdb: fast on adversarial input (ReDoS guard)
+ok 117 - database-postgres-dropdb: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.4779
+  ...
+# Subtest: database-postgres-drop-table-cascade: schema
+ok 118 - database-postgres-drop-table-cascade: schema
+  ---
+  duration_ms: 0.1054
+  ...
+# Subtest: database-postgres-drop-table-cascade: examples behave
+ok 119 - database-postgres-drop-table-cascade: examples behave
+  ---
+  duration_ms: 0.2781
+  ...
+# Subtest: database-postgres-drop-table-cascade: fast on adversarial input (ReDoS guard)
+ok 120 - database-postgres-drop-table-cascade: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7678
+  ...
+# Subtest: database-postgres-truncate-cascade: schema
+ok 121 - database-postgres-truncate-cascade: schema
+  ---
+  duration_ms: 0.1025
+  ...
+# Subtest: database-postgres-truncate-cascade: examples behave
+ok 122 - database-postgres-truncate-cascade: examples behave
+  ---
+  duration_ms: 0.2654
+  ...
+# Subtest: database-postgres-truncate-cascade: fast on adversarial input (ReDoS guard)
+ok 123 - database-postgres-truncate-cascade: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8937
+  ...
+# Subtest: database-postgres-reindex-full: schema
+ok 124 - database-postgres-reindex-full: schema
+  ---
+  duration_ms: 0.09
+  ...
+# Subtest: database-postgres-reindex-full: examples behave
+not ok 125 - database-postgres-reindex-full: examples behave
+  ---
+  duration_ms: 0.8231
+  location: 'I:\\Devops\\Docker_Jani\\cmdguard\\tests\\rules.test.js:42:5'
+  failureType: 'testCodeFailure'
+  error: 'should MATCH: "reindexdb --all"'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (I:\Devops\Docker_Jani\cmdguard\tests\rules.test.js:46:16)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: database-postgres-reindex-full: fast on adversarial input (ReDoS guard)
+ok 126 - database-postgres-reindex-full: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.3762
+  ...
+# Subtest: database-postgres-vacuum-full: schema
+ok 127 - database-postgres-vacuum-full: schema
+  ---
+  duration_ms: 0.1124
+  ...
+# Subtest: database-postgres-vacuum-full: examples behave
+not ok 128 - database-postgres-vacuum-full: examples behave
+  ---
+  duration_ms: 0.3681
+  location: 'I:\\Devops\\Docker_Jani\\cmdguard\\tests\\rules.test.js:42:5'
+  failureType: 'testCodeFailure'
+  error: 'should MATCH: "VACUUM FULL public.large_table;"'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (I:\Devops\Docker_Jani\cmdguard\tests\rules.test.js:46:16)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: database-postgres-vacuum-full: fast on adversarial input (ReDoS guard)
+ok 129 - database-postgres-vacuum-full: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.1824
+  ...
+# Subtest: database-postgres-alter-system: schema
+ok 130 - database-postgres-alter-system: schema
+  ---
+  duration_ms: 0.1121
+  ...
+# Subtest: database-postgres-alter-system: examples behave
+not ok 131 - database-postgres-alter-system: examples behave
+  ---
+  duration_ms: 0.3575
+  location: 'I:\\Devops\\Docker_Jani\\cmdguard\\tests\\rules.test.js:42:5'
+  failureType: 'testCodeFailure'
+  error: 'should MATCH: "ALTER SYSTEM RESET work_mem;"'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (I:\Devops\Docker_Jani\cmdguard\tests\rules.test.js:46:16)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: database-postgres-alter-system: fast on adversarial input (ReDoS guard)
+ok 132 - database-postgres-alter-system: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7348
+  ...
+# Subtest: database-postgres-copy-program: schema
+ok 133 - database-postgres-copy-program: schema
+  ---
+  duration_ms: 0.1118
+  ...
+# Subtest: database-postgres-copy-program: examples behave
+not ok 134 - database-postgres-copy-program: examples behave
+  ---
+  duration_ms: 0.3639
+  location: 'I:\\Devops\\Docker_Jani\\cmdguard\\tests\\rules.test.js:42:5'
+  failureType: 'testCodeFailure'
+  error: `should MATCH: "COPY (SELECT * FROM secrets) TO PROGRAM 'gzip > /tmp/secrets.gz';"`
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (I:\Devops\Docker_Jani\cmdguard\tests\rules.test.js:46:16)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: database-postgres-copy-program: fast on adversarial input (ReDoS guard)
+ok 135 - database-postgres-copy-program: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.0417
+  ...
+# Subtest: database-postgres-drop-schema-cascade: schema
+ok 136 - database-postgres-drop-schema-cascade: schema
+  ---
+  duration_ms: 0.108
+  ...
+# Subtest: database-postgres-drop-schema-cascade: examples behave
+ok 137 - database-postgres-drop-schema-cascade: examples behave
+  ---
+  duration_ms: 0.2981
+  ...
+# Subtest: database-postgres-drop-schema-cascade: fast on adversarial input (ReDoS guard)
+ok 138 - database-postgres-drop-schema-cascade: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8837
+  ...
+# Subtest: database-postgres-pg-dropcluster: schema
+ok 139 - database-postgres-pg-dropcluster: schema
+  ---
+  duration_ms: 0.1089
+  ...
+# Subtest: database-postgres-pg-dropcluster: examples behave
+ok 140 - database-postgres-pg-dropcluster: examples behave
+  ---
+  duration_ms: 0.3108
+  ...
+# Subtest: database-postgres-pg-dropcluster: fast on adversarial input (ReDoS guard)
+ok 141 - database-postgres-pg-dropcluster: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8436
+  ...
+# Subtest: database-postgres-pg-ctl-stop-immediate: schema
+ok 142 - database-postgres-pg-ctl-stop-immediate: schema
+  ---
+  duration_ms: 0.1205
+  ...
+# Subtest: database-postgres-pg-ctl-stop-immediate: examples behave
+ok 143 - database-postgres-pg-ctl-stop-immediate: examples behave
+  ---
+  duration_ms: 0.281
+  ...
+# Subtest: database-postgres-pg-ctl-stop-immediate: fast on adversarial input (ReDoS guard)
+ok 144 - database-postgres-pg-ctl-stop-immediate: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8176
+  ...
+# Subtest: docker.json: is a non-empty array
+ok 145 - docker.json: is a non-empty array
+  ---
+  duration_ms: 0.0766
+  ...
+# Subtest: docker-privileged: schema
+ok 146 - docker-privileged: schema
+  ---
+  duration_ms: 0.0807
+  ...
+# Subtest: docker-privileged: examples behave
+ok 147 - docker-privileged: examples behave
+  ---
+  duration_ms: 0.2229
+  ...
+# Subtest: docker-privileged: fast on adversarial input (ReDoS guard)
+ok 148 - docker-privileged: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.0564
+  ...
+# Subtest: docker-socket-mount: schema
+ok 149 - docker-socket-mount: schema
+  ---
+  duration_ms: 0.1563
+  ...
+# Subtest: docker-socket-mount: examples behave
+ok 150 - docker-socket-mount: examples behave
+  ---
+  duration_ms: 0.3025
+  ...
+# Subtest: docker-socket-mount: fast on adversarial input (ReDoS guard)
+ok 151 - docker-socket-mount: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8484
+  ...
+# Subtest: docker-mount-root: schema
+ok 152 - docker-mount-root: schema
+  ---
+  duration_ms: 0.1086
+  ...
+# Subtest: docker-mount-root: examples behave
+ok 153 - docker-mount-root: examples behave
+  ---
+  duration_ms: 0.2105
+  ...
+# Subtest: docker-mount-root: fast on adversarial input (ReDoS guard)
+ok 154 - docker-mount-root: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7074
+  ...
+# Subtest: docker-prune-force: schema
+ok 155 - docker-prune-force: schema
+  ---
+  duration_ms: 0.1083
+  ...
+# Subtest: docker-prune-force: examples behave
+ok 156 - docker-prune-force: examples behave
+  ---
+  duration_ms: 0.3592
+  ...
+# Subtest: docker-prune-force: fast on adversarial input (ReDoS guard)
+ok 157 - docker-prune-force: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.804
+  ...
+# Subtest: docker-remove-all: schema
+ok 158 - docker-remove-all: schema
+  ---
+  duration_ms: 0.1009
+  ...
+# Subtest: docker-remove-all: examples behave
+ok 159 - docker-remove-all: examples behave
+  ---
+  duration_ms: 0.3354
+  ...
+# Subtest: docker-remove-all: fast on adversarial input (ReDoS guard)
+ok 160 - docker-remove-all: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9863
+  ...
+# Subtest: docker-login-password-flag: schema
+ok 161 - docker-login-password-flag: schema
+  ---
+  duration_ms: 0.1208
+  ...
+# Subtest: docker-login-password-flag: examples behave
+ok 162 - docker-login-password-flag: examples behave
+  ---
+  duration_ms: 0.2907
+  ...
+# Subtest: docker-login-password-flag: fast on adversarial input (ReDoS guard)
+ok 163 - docker-login-password-flag: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.6253
+  ...
+# Subtest: git.json: is a non-empty array
+ok 164 - git.json: is a non-empty array
+  ---
+  duration_ms: 0.0748
+  ...
+# Subtest: git-force-push: schema
+ok 165 - git-force-push: schema
+  ---
+  duration_ms: 0.1011
+  ...
+# Subtest: git-force-push: examples behave
+ok 166 - git-force-push: examples behave
+  ---
+  duration_ms: 0.2296
+  ...
+# Subtest: git-force-push: fast on adversarial input (ReDoS guard)
+ok 167 - git-force-push: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.873
+  ...
+# Subtest: git-reset-hard: schema
+ok 168 - git-reset-hard: schema
+  ---
+  duration_ms: 0.1042
+  ...
+# Subtest: git-reset-hard: examples behave
+ok 169 - git-reset-hard: examples behave
+  ---
+  duration_ms: 0.2319
+  ...
+# Subtest: git-reset-hard: fast on adversarial input (ReDoS guard)
+ok 170 - git-reset-hard: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7989
+  ...
+# Subtest: git-clean-force: schema
+ok 171 - git-clean-force: schema
+  ---
+  duration_ms: 0.1158
+  ...
+# Subtest: git-clean-force: examples behave
+ok 172 - git-clean-force: examples behave
+  ---
+  duration_ms: 0.301
+  ...
+# Subtest: git-clean-force: fast on adversarial input (ReDoS guard)
+ok 173 - git-clean-force: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.6966
+  ...
+# Subtest: git-discard-all-changes: schema
+ok 174 - git-discard-all-changes: schema
+  ---
+  duration_ms: 0.1101
+  ...
+# Subtest: git-discard-all-changes: examples behave
+ok 175 - git-discard-all-changes: examples behave
+  ---
+  duration_ms: 0.2416
+  ...
+# Subtest: git-discard-all-changes: fast on adversarial input (ReDoS guard)
+ok 176 - git-discard-all-changes: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7377
+  ...
+# Subtest: git-rewrite-history: schema
+ok 177 - git-rewrite-history: schema
+  ---
+  duration_ms: 0.1084
+  ...
+# Subtest: git-rewrite-history: examples behave
+ok 178 - git-rewrite-history: examples behave
+  ---
+  duration_ms: 0.3024
+  ...
+# Subtest: git-rewrite-history: fast on adversarial input (ReDoS guard)
+ok 179 - git-rewrite-history: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7958
+  ...
+# Subtest: git-delete-remote-branch: schema
+ok 180 - git-delete-remote-branch: schema
+  ---
+  duration_ms: 0.1009
+  ...
+# Subtest: git-delete-remote-branch: examples behave
+ok 181 - git-delete-remote-branch: examples behave
+  ---
+  duration_ms: 1.4304
+  ...
+# Subtest: git-delete-remote-branch: fast on adversarial input (ReDoS guard)
+ok 182 - git-delete-remote-branch: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.6891
+  ...
+# Subtest: helm.json: is a non-empty array
+ok 183 - helm.json: is a non-empty array
+  ---
+  duration_ms: 0.0708
+  ...
+# Subtest: helm-uninstall-release: schema
+ok 184 - helm-uninstall-release: schema
+  ---
+  duration_ms: 0.0853
+  ...
+# Subtest: helm-uninstall-release: examples behave
+not ok 185 - helm-uninstall-release: examples behave
+  ---
+  duration_ms: 0.3445
+  location: 'I:\\Devops\\Docker_Jani\\cmdguard\\tests\\rules.test.js:42:5'
+  failureType: 'testCodeFailure'
+  error: 'should NOT match: "helm uninstall my-release --dry-run"'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (I:\Devops\Docker_Jani\cmdguard\tests\rules.test.js:49:16)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: helm-uninstall-release: fast on adversarial input (ReDoS guard)
+ok 186 - helm-uninstall-release: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.453
+  ...
+# Subtest: helm-uninstall-all: schema
+ok 187 - helm-uninstall-all: schema
+  ---
+  duration_ms: 0.096
+  ...
+# Subtest: helm-uninstall-all: examples behave
+ok 188 - helm-uninstall-all: examples behave
+  ---
+  duration_ms: 0.2086
+  ...
+# Subtest: helm-uninstall-all: fast on adversarial input (ReDoS guard)
+ok 189 - helm-uninstall-all: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.0483
+  ...
+# Subtest: helm-upgrade-force: schema
+ok 190 - helm-upgrade-force: schema
+  ---
+  duration_ms: 0.1022
+  ...
+# Subtest: helm-upgrade-force: examples behave
+ok 191 - helm-upgrade-force: examples behave
+  ---
+  duration_ms: 0.2566
+  ...
+# Subtest: helm-upgrade-force: fast on adversarial input (ReDoS guard)
+ok 192 - helm-upgrade-force: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.567
+  ...
+# Subtest: helm-upgrade-reset-values: schema
+ok 193 - helm-upgrade-reset-values: schema
+  ---
+  duration_ms: 0.0707
+  ...
+# Subtest: helm-upgrade-reset-values: examples behave
+ok 194 - helm-upgrade-reset-values: examples behave
+  ---
+  duration_ms: 0.1823
+  ...
+# Subtest: helm-upgrade-reset-values: fast on adversarial input (ReDoS guard)
+ok 195 - helm-upgrade-reset-values: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.0086
+  ...
+# Subtest: helm-install-replace: schema
+ok 196 - helm-install-replace: schema
+  ---
+  duration_ms: 0.1099
+  ...
+# Subtest: helm-install-replace: examples behave
+ok 197 - helm-install-replace: examples behave
+  ---
+  duration_ms: 0.2292
+  ...
+# Subtest: helm-install-replace: fast on adversarial input (ReDoS guard)
+ok 198 - helm-install-replace: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7436
+  ...
+# Subtest: helm-dependency-update-force: schema
+ok 199 - helm-dependency-update-force: schema
+  ---
+  duration_ms: 0.1021
+  ...
+# Subtest: helm-dependency-update-force: examples behave
+ok 200 - helm-dependency-update-force: examples behave
+  ---
+  duration_ms: 0.2126
+  ...
+# Subtest: helm-dependency-update-force: fast on adversarial input (ReDoS guard)
+ok 201 - helm-dependency-update-force: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7845
+  ...
+# Subtest: helm-template-show-secrets: schema
+ok 202 - helm-template-show-secrets: schema
+  ---
+  duration_ms: 0.143
+  ...
+# Subtest: helm-template-show-secrets: examples behave
+ok 203 - helm-template-show-secrets: examples behave
+  ---
+  duration_ms: 0.2808
+  ...
+# Subtest: helm-template-show-secrets: fast on adversarial input (ReDoS guard)
+ok 204 - helm-template-show-secrets: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7964
+  ...
+# Subtest: helm-rollback-zero: schema
+ok 205 - helm-rollback-zero: schema
+  ---
+  duration_ms: 0.0915
+  ...
+# Subtest: helm-rollback-zero: examples behave
+ok 206 - helm-rollback-zero: examples behave
+  ---
+  duration_ms: 0.1955
+  ...
+# Subtest: helm-rollback-zero: fast on adversarial input (ReDoS guard)
+ok 207 - helm-rollback-zero: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8582
+  ...
+# Subtest: helm-push-oci-registry: schema
+ok 208 - helm-push-oci-registry: schema
+  ---
+  duration_ms: 0.0938
+  ...
+# Subtest: helm-push-oci-registry: examples behave
+ok 209 - helm-push-oci-registry: examples behave
+  ---
+  duration_ms: 0.1951
+  ...
+# Subtest: helm-push-oci-registry: fast on adversarial input (ReDoS guard)
+ok 210 - helm-push-oci-registry: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7477
+  ...
+# Subtest: helm-plugin-install-unverified: schema
+ok 211 - helm-plugin-install-unverified: schema
+  ---
+  duration_ms: 0.1114
+  ...
+# Subtest: helm-plugin-install-unverified: examples behave
+ok 212 - helm-plugin-install-unverified: examples behave
+  ---
+  duration_ms: 0.2268
+  ...
+# Subtest: helm-plugin-install-unverified: fast on adversarial input (ReDoS guard)
+ok 213 - helm-plugin-install-unverified: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.6259
+  ...
+# Subtest: helm-verify-fail: schema
+ok 214 - helm-verify-fail: schema
+  ---
+  duration_ms: 0.1216
+  ...
+# Subtest: helm-verify-fail: examples behave
+ok 215 - helm-verify-fail: examples behave
+  ---
+  duration_ms: 0.2404
+  ...
+# Subtest: helm-verify-fail: fast on adversarial input (ReDoS guard)
+ok 216 - helm-verify-fail: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.2726
+  ...
+# Subtest: kubernetes.json: is a non-empty array
+ok 217 - kubernetes.json: is a non-empty array
+  ---
+  duration_ms: 0.0752
+  ...
+# Subtest: kubernetes-delete-all: schema
+ok 218 - kubernetes-delete-all: schema
+  ---
+  duration_ms: 0.0859
+  ...
+# Subtest: kubernetes-delete-all: examples behave
+ok 219 - kubernetes-delete-all: examples behave
+  ---
+  duration_ms: 0.2498
+  ...
+# Subtest: kubernetes-delete-all: fast on adversarial input (ReDoS guard)
+ok 220 - kubernetes-delete-all: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.0508
+  ...
+# Subtest: kubernetes-delete-namespace: schema
+ok 221 - kubernetes-delete-namespace: schema
+  ---
+  duration_ms: 0.0982
+  ...
+# Subtest: kubernetes-delete-namespace: examples behave
+ok 222 - kubernetes-delete-namespace: examples behave
+  ---
+  duration_ms: 0.2325
+  ...
+# Subtest: kubernetes-delete-namespace: fast on adversarial input (ReDoS guard)
+ok 223 - kubernetes-delete-namespace: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8562
+  ...
+# Subtest: kubernetes-apply-remote-manifest: schema
+ok 224 - kubernetes-apply-remote-manifest: schema
+  ---
+  duration_ms: 0.1
+  ...
+# Subtest: kubernetes-apply-remote-manifest: examples behave
+ok 225 - kubernetes-apply-remote-manifest: examples behave
+  ---
+  duration_ms: 0.2489
+  ...
+# Subtest: kubernetes-apply-remote-manifest: fast on adversarial input (ReDoS guard)
+ok 226 - kubernetes-apply-remote-manifest: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 35.6388
+  ...
+# Subtest: kubernetes-cluster-admin-binding: schema
+ok 227 - kubernetes-cluster-admin-binding: schema
+  ---
+  duration_ms: 0.1128
+  ...
+# Subtest: kubernetes-cluster-admin-binding: examples behave
+ok 228 - kubernetes-cluster-admin-binding: examples behave
+  ---
+  duration_ms: 0.2598
+  ...
+# Subtest: kubernetes-cluster-admin-binding: fast on adversarial input (ReDoS guard)
+ok 229 - kubernetes-cluster-admin-binding: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.7989
+  ...
+# Subtest: kubernetes-insecure-tls: schema
+ok 230 - kubernetes-insecure-tls: schema
+  ---
+  duration_ms: 0.1169
+  ...
+# Subtest: kubernetes-insecure-tls: examples behave
+ok 231 - kubernetes-insecure-tls: examples behave
+  ---
+  duration_ms: 0.2503
+  ...
+# Subtest: kubernetes-insecure-tls: fast on adversarial input (ReDoS guard)
+ok 232 - kubernetes-insecure-tls: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.1794
+  ...
+# Subtest: kubernetes-force-delete-pod: schema
+ok 233 - kubernetes-force-delete-pod: schema
+  ---
+  duration_ms: 0.1883
+  ...
+# Subtest: kubernetes-force-delete-pod: examples behave
+ok 234 - kubernetes-force-delete-pod: examples behave
+  ---
+  duration_ms: 0.4543
+  ...
+# Subtest: kubernetes-force-delete-pod: fast on adversarial input (ReDoS guard)
+ok 235 - kubernetes-force-delete-pod: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.3717
+  ...
+# Subtest: linux.json: is a non-empty array
+ok 236 - linux.json: is a non-empty array
+  ---
+  duration_ms: 0.1567
+  ...
+# Subtest: linux-rm-rf-root: schema
+ok 237 - linux-rm-rf-root: schema
+  ---
+  duration_ms: 0.1336
+  ...
+# Subtest: linux-rm-rf-root: examples behave
+ok 238 - linux-rm-rf-root: examples behave
+  ---
+  duration_ms: 0.3833
+  ...
+# Subtest: linux-rm-rf-root: fast on adversarial input (ReDoS guard)
+ok 239 - linux-rm-rf-root: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.0325
+  ...
+# Subtest: linux-rm-rf-system-dir: schema
+ok 240 - linux-rm-rf-system-dir: schema
+  ---
+  duration_ms: 0.1122
+  ...
+# Subtest: linux-rm-rf-system-dir: examples behave
+ok 241 - linux-rm-rf-system-dir: examples behave
+  ---
+  duration_ms: 0.4377
+  ...
+# Subtest: linux-rm-rf-system-dir: fast on adversarial input (ReDoS guard)
+ok 242 - linux-rm-rf-system-dir: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8617
+  ...
+# Subtest: linux-rm-rf-unset-variable: schema
+ok 243 - linux-rm-rf-unset-variable: schema
+  ---
+  duration_ms: 0.1096
+  ...
+# Subtest: linux-rm-rf-unset-variable: examples behave
+ok 244 - linux-rm-rf-unset-variable: examples behave
+  ---
+  duration_ms: 0.345
+  ...
+# Subtest: linux-rm-rf-unset-variable: fast on adversarial input (ReDoS guard)
+ok 245 - linux-rm-rf-unset-variable: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 35.0251
+  ...
+# Subtest: linux-chmod-777: schema
+ok 246 - linux-chmod-777: schema
+  ---
+  duration_ms: 0.1102
+  ...
+# Subtest: linux-chmod-777: examples behave
+ok 247 - linux-chmod-777: examples behave
+  ---
+  duration_ms: 0.2856
+  ...
+# Subtest: linux-chmod-777: fast on adversarial input (ReDoS guard)
+ok 248 - linux-chmod-777: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 36.1936
+  ...
+# Subtest: linux-chmod-chown-recursive-root: schema
+ok 249 - linux-chmod-chown-recursive-root: schema
+  ---
+  duration_ms: 34.7523
+  ...
+# Subtest: linux-chmod-chown-recursive-root: examples behave
+ok 250 - linux-chmod-chown-recursive-root: examples behave
+  ---
+  duration_ms: 0.5715
+  ...
+# Subtest: linux-chmod-chown-recursive-root: fast on adversarial input (ReDoS guard)
+ok 251 - linux-chmod-chown-recursive-root: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 93.3419
+  ...
+# Subtest: linux-curl-pipe-shell: schema
+ok 252 - linux-curl-pipe-shell: schema
+  ---
+  duration_ms: 0.1666
+  ...
+# Subtest: linux-curl-pipe-shell: examples behave
+ok 253 - linux-curl-pipe-shell: examples behave
+  ---
+  duration_ms: 0.898
+  ...
+# Subtest: linux-curl-pipe-shell: fast on adversarial input (ReDoS guard)
+ok 254 - linux-curl-pipe-shell: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 52.1869
+  ...
+# Subtest: linux-dd-to-disk: schema
+ok 255 - linux-dd-to-disk: schema
+  ---
+  duration_ms: 0.1469
+  ...
+# Subtest: linux-dd-to-disk: examples behave
+ok 256 - linux-dd-to-disk: examples behave
+  ---
+  duration_ms: 0.2629
+  ...
+# Subtest: linux-dd-to-disk: fast on adversarial input (ReDoS guard)
+ok 257 - linux-dd-to-disk: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 46.8135
+  ...
+# Subtest: linux-mkfs-device: schema
+ok 258 - linux-mkfs-device: schema
+  ---
+  duration_ms: 0.1145
+  ...
+# Subtest: linux-mkfs-device: examples behave
+ok 259 - linux-mkfs-device: examples behave
+  ---
+  duration_ms: 0.4014
+  ...
+# Subtest: linux-mkfs-device: fast on adversarial input (ReDoS guard)
+ok 260 - linux-mkfs-device: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 35.5922
+  ...
+# Subtest: linux-disk-tools-whole-disk: schema
+ok 261 - linux-disk-tools-whole-disk: schema
+  ---
+  duration_ms: 0.1028
+  ...
+# Subtest: linux-disk-tools-whole-disk: examples behave
+ok 262 - linux-disk-tools-whole-disk: examples behave
+  ---
+  duration_ms: 0.4701
+  ...
+# Subtest: linux-disk-tools-whole-disk: fast on adversarial input (ReDoS guard)
+ok 263 - linux-disk-tools-whole-disk: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 35.33
+  ...
+# Subtest: linux-redirect-to-disk: schema
+ok 264 - linux-redirect-to-disk: schema
+  ---
+  duration_ms: 0.1069
+  ...
+# Subtest: linux-redirect-to-disk: examples behave
+ok 265 - linux-redirect-to-disk: examples behave
+  ---
+  duration_ms: 0.2571
+  ...
+# Subtest: linux-redirect-to-disk: fast on adversarial input (ReDoS guard)
+ok 266 - linux-redirect-to-disk: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9081
+  ...
+# Subtest: linux-fork-bomb: schema
+ok 267 - linux-fork-bomb: schema
+  ---
+  duration_ms: 0.1104
+  ...
+# Subtest: linux-fork-bomb: examples behave
+ok 268 - linux-fork-bomb: examples behave
+  ---
+  duration_ms: 0.234
+  ...
+# Subtest: linux-fork-bomb: fast on adversarial input (ReDoS guard)
+ok 269 - linux-fork-bomb: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.9775
+  ...
+# Subtest: linux-overwrite-system-file: schema
+ok 270 - linux-overwrite-system-file: schema
+  ---
+  duration_ms: 0.1018
+  ...
+# Subtest: linux-overwrite-system-file: examples behave
+ok 271 - linux-overwrite-system-file: examples behave
+  ---
+  duration_ms: 0.2777
+  ...
+# Subtest: linux-overwrite-system-file: fast on adversarial input (ReDoS guard)
+ok 272 - linux-overwrite-system-file: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7298
+  ...
+# Subtest: linux-find-delete-root: schema
+ok 273 - linux-find-delete-root: schema
+  ---
+  duration_ms: 0.0939
+  ...
+# Subtest: linux-find-delete-root: examples behave
+ok 274 - linux-find-delete-root: examples behave
+  ---
+  duration_ms: 0.2341
+  ...
+# Subtest: linux-find-delete-root: fast on adversarial input (ReDoS guard)
+ok 275 - linux-find-delete-root: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.2015
+  ...
+# Subtest: linux-kill-all-processes: schema
+ok 276 - linux-kill-all-processes: schema
+  ---
+  duration_ms: 0.1722
+  ...
+# Subtest: linux-kill-all-processes: examples behave
+ok 277 - linux-kill-all-processes: examples behave
+  ---
+  duration_ms: 0.2838
+  ...
+# Subtest: linux-kill-all-processes: fast on adversarial input (ReDoS guard)
+ok 278 - linux-kill-all-processes: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 42.6963
+  ...
+# Subtest: linux-iptables-lockout: schema
+ok 279 - linux-iptables-lockout: schema
+  ---
+  duration_ms: 1.346
+  ...
+# Subtest: linux-iptables-lockout: examples behave
+ok 280 - linux-iptables-lockout: examples behave
+  ---
+  duration_ms: 0.3885
+  ...
+# Subtest: linux-iptables-lockout: fast on adversarial input (ReDoS guard)
+ok 281 - linux-iptables-lockout: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7121
+  ...
+# Subtest: linux-crontab-remove-all: schema
+ok 282 - linux-crontab-remove-all: schema
+  ---
+  duration_ms: 0.1015
+  ...
+# Subtest: linux-crontab-remove-all: examples behave
+ok 283 - linux-crontab-remove-all: examples behave
+  ---
+  duration_ms: 0.2286
+  ...
+# Subtest: linux-crontab-remove-all: fast on adversarial input (ReDoS guard)
+ok 284 - linux-crontab-remove-all: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.5156
+  ...
+# Subtest: linux-nopasswd-sudo: schema
+ok 285 - linux-nopasswd-sudo: schema
+  ---
+  duration_ms: 0.086
+  ...
+# Subtest: linux-nopasswd-sudo: examples behave
+ok 286 - linux-nopasswd-sudo: examples behave
+  ---
+  duration_ms: 0.1659
+  ...
+# Subtest: linux-nopasswd-sudo: fast on adversarial input (ReDoS guard)
+ok 287 - linux-nopasswd-sudo: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7364
+  ...
+# Subtest: linux-disable-selinux: schema
+ok 288 - linux-disable-selinux: schema
+  ---
+  duration_ms: 0.0966
+  ...
+# Subtest: linux-disable-selinux: examples behave
+ok 289 - linux-disable-selinux: examples behave
+  ---
+  duration_ms: 0.2351
+  ...
+# Subtest: linux-disable-selinux: fast on adversarial input (ReDoS guard)
+ok 290 - linux-disable-selinux: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.3804
+  ...
+# Subtest: linux-disable-firewall: schema
+ok 291 - linux-disable-firewall: schema
+  ---
+  duration_ms: 0.1086
+  ...
+# Subtest: linux-disable-firewall: examples behave
+ok 292 - linux-disable-firewall: examples behave
+  ---
+  duration_ms: 0.3077
+  ...
+# Subtest: linux-disable-firewall: fast on adversarial input (ReDoS guard)
+ok 293 - linux-disable-firewall: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 36.8757
+  ...
+# Subtest: linux-pkg-remove-core: schema
+ok 294 - linux-pkg-remove-core: schema
+  ---
+  duration_ms: 0.1102
+  ...
+# Subtest: linux-pkg-remove-core: examples behave
+ok 295 - linux-pkg-remove-core: examples behave
+  ---
+  duration_ms: 0.4515
+  ...
+# Subtest: linux-pkg-remove-core: fast on adversarial input (ReDoS guard)
+ok 296 - linux-pkg-remove-core: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.2127
+  ...
+# Subtest: linux-sudo-pip-npm: schema
+ok 297 - linux-sudo-pip-npm: schema
+  ---
+  duration_ms: 0.0865
+  ...
+# Subtest: linux-sudo-pip-npm: examples behave
+ok 298 - linux-sudo-pip-npm: examples behave
+  ---
+  duration_ms: 0.2449
+  ...
+# Subtest: linux-sudo-pip-npm: fast on adversarial input (ReDoS guard)
+ok 299 - linux-sudo-pip-npm: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.6507
+  ...
+# Subtest: linux-mv-to-null: schema
+ok 300 - linux-mv-to-null: schema
+  ---
+  duration_ms: 0.09
+  ...
+# Subtest: linux-mv-to-null: examples behave
+ok 301 - linux-mv-to-null: examples behave
+  ---
+  duration_ms: 0.1865
+  ...
+# Subtest: linux-mv-to-null: fast on adversarial input (ReDoS guard)
+ok 302 - linux-mv-to-null: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9837
+  ...
+# Subtest: macos.json: is a non-empty array
+ok 303 - macos.json: is a non-empty array
+  ---
+  duration_ms: 0.0867
+  ...
+# Subtest: macos-rm-rf-root: schema
+ok 304 - macos-rm-rf-root: schema
+  ---
+  duration_ms: 0.0806
+  ...
+# Subtest: macos-rm-rf-root: examples behave
+not ok 305 - macos-rm-rf-root: examples behave
+  ---
+  duration_ms: 0.4569
+  location: 'I:\\Devops\\Docker_Jani\\cmdguard\\tests\\rules.test.js:42:5'
+  failureType: 'testCodeFailure'
+  error: 'should MATCH: "rm -rf ~/.*"'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (I:\Devops\Docker_Jani\cmdguard\tests\rules.test.js:46:16)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: macos-rm-rf-root: fast on adversarial input (ReDoS guard)
+ok 306 - macos-rm-rf-root: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.8594
+  ...
+# Subtest: macos-diskutil-erase: schema
+ok 307 - macos-diskutil-erase: schema
+  ---
+  duration_ms: 0.0965
+  ...
+# Subtest: macos-diskutil-erase: examples behave
+ok 308 - macos-diskutil-erase: examples behave
+  ---
+  duration_ms: 0.2372
+  ...
+# Subtest: macos-diskutil-erase: fast on adversarial input (ReDoS guard)
+ok 309 - macos-diskutil-erase: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 39.7427
+  ...
+# Subtest: macos-diskutil-partition: schema
+ok 310 - macos-diskutil-partition: schema
+  ---
+  duration_ms: 0.0987
+  ...
+# Subtest: macos-diskutil-partition: examples behave
+ok 311 - macos-diskutil-partition: examples behave
+  ---
+  duration_ms: 0.2161
+  ...
+# Subtest: macos-diskutil-partition: fast on adversarial input (ReDoS guard)
+ok 312 - macos-diskutil-partition: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.8587
+  ...
+# Subtest: macos-dd-to-disk: schema
+ok 313 - macos-dd-to-disk: schema
+  ---
+  duration_ms: 0.0919
+  ...
+# Subtest: macos-dd-to-disk: examples behave
+ok 314 - macos-dd-to-disk: examples behave
+  ---
+  duration_ms: 0.2185
+  ...
+# Subtest: macos-dd-to-disk: fast on adversarial input (ReDoS guard)
+ok 315 - macos-dd-to-disk: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.1184
+  ...
+# Subtest: macos-sudo-rm-system: schema
+ok 316 - macos-sudo-rm-system: schema
+  ---
+  duration_ms: 0.1361
+  ...
+# Subtest: macos-sudo-rm-system: examples behave
+ok 317 - macos-sudo-rm-system: examples behave
+  ---
+  duration_ms: 0.3267
+  ...
+# Subtest: macos-sudo-rm-system: fast on adversarial input (ReDoS guard)
+ok 318 - macos-sudo-rm-system: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.1826
+  ...
+# Subtest: macos-chmod-recursive-system: schema
+ok 319 - macos-chmod-recursive-system: schema
+  ---
+  duration_ms: 0.1157
+  ...
+# Subtest: macos-chmod-recursive-system: examples behave
+not ok 320 - macos-chmod-recursive-system: examples behave
+  ---
+  duration_ms: 0.2844
+  location: 'I:\\Devops\\Docker_Jani\\cmdguard\\tests\\rules.test.js:42:5'
+  failureType: 'testCodeFailure'
+  error: 'should MATCH: "chmod -R 777 /System"'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (I:\Devops\Docker_Jani\cmdguard\tests\rules.test.js:46:16)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: macos-chmod-recursive-system: fast on adversarial input (ReDoS guard)
+ok 321 - macos-chmod-recursive-system: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8546
+  ...
+# Subtest: macos-sip-disable: schema
+ok 322 - macos-sip-disable: schema
+  ---
+  duration_ms: 0.0887
+  ...
+# Subtest: macos-sip-disable: examples behave
+ok 323 - macos-sip-disable: examples behave
+  ---
+  duration_ms: 0.2035
+  ...
+# Subtest: macos-sip-disable: fast on adversarial input (ReDoS guard)
+ok 324 - macos-sip-disable: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.6833
+  ...
+# Subtest: macos-softwareupdate-ignore: schema
+ok 325 - macos-softwareupdate-ignore: schema
+  ---
+  duration_ms: 0.0894
+  ...
+# Subtest: macos-softwareupdate-ignore: examples behave
+ok 326 - macos-softwareupdate-ignore: examples behave
+  ---
+  duration_ms: 0.2197
+  ...
+# Subtest: macos-softwareupdate-ignore: fast on adversarial input (ReDoS guard)
+ok 327 - macos-softwareupdate-ignore: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7834
+  ...
+# Subtest: macos-launchctl-unload-system: schema
+ok 328 - macos-launchctl-unload-system: schema
+  ---
+  duration_ms: 0.102
+  ...
+# Subtest: macos-launchctl-unload-system: examples behave
+not ok 329 - macos-launchctl-unload-system: examples behave
+  ---
+  duration_ms: 0.4109
+  location: 'I:\\Devops\\Docker_Jani\\cmdguard\\tests\\rules.test.js:42:5'
+  failureType: 'testCodeFailure'
+  error: 'should MATCH: "launchctl unload /Library/LaunchDaemons/com.bad.daemon.plist"'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (I:\Devops\Docker_Jani\cmdguard\tests\rules.test.js:46:16)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: macos-launchctl-unload-system: fast on adversarial input (ReDoS guard)
+ok 330 - macos-launchctl-unload-system: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8822
+  ...
+# Subtest: macos-spctl-disable: schema
+ok 331 - macos-spctl-disable: schema
+  ---
+  duration_ms: 0.1072
+  ...
+# Subtest: macos-spctl-disable: examples behave
+ok 332 - macos-spctl-disable: examples behave
+  ---
+  duration_ms: 0.2328
+  ...
+# Subtest: macos-spctl-disable: fast on adversarial input (ReDoS guard)
+ok 333 - macos-spctl-disable: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9135
+  ...
+# Subtest: macos-curl-pipe-bash: schema
+ok 334 - macos-curl-pipe-bash: schema
+  ---
+  duration_ms: 0.094
+  ...
+# Subtest: macos-curl-pipe-bash: examples behave
+ok 335 - macos-curl-pipe-bash: examples behave
+  ---
+  duration_ms: 0.3303
+  ...
+# Subtest: macos-curl-pipe-bash: fast on adversarial input (ReDoS guard)
+ok 336 - macos-curl-pipe-bash: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.1063
+  ...
+# Subtest: macos-pkg-install-untrusted: schema
+ok 337 - macos-pkg-install-untrusted: schema
+  ---
+  duration_ms: 0.1335
+  ...
+# Subtest: macos-pkg-install-untrusted: examples behave
+ok 338 - macos-pkg-install-untrusted: examples behave
+  ---
+  duration_ms: 0.2448
+  ...
+# Subtest: macos-pkg-install-untrusted: fast on adversarial input (ReDoS guard)
+ok 339 - macos-pkg-install-untrusted: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.6731
+  ...
+# Subtest: macos-tccutil-reset: schema
+ok 340 - macos-tccutil-reset: schema
+  ---
+  duration_ms: 0.0931
+  ...
+# Subtest: macos-tccutil-reset: examples behave
+ok 341 - macos-tccutil-reset: examples behave
+  ---
+  duration_ms: 0.2126
+  ...
+# Subtest: macos-tccutil-reset: fast on adversarial input (ReDoS guard)
+ok 342 - macos-tccutil-reset: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.7602
+  ...
+# Subtest: macos-rm-volumes: schema
+ok 343 - macos-rm-volumes: schema
+  ---
+  duration_ms: 0.1036
+  ...
+# Subtest: macos-rm-volumes: examples behave
+ok 344 - macos-rm-volumes: examples behave
+  ---
+  duration_ms: 0.2119
+  ...
+# Subtest: macos-rm-volumes: fast on adversarial input (ReDoS guard)
+ok 345 - macos-rm-volumes: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9478
+  ...
+# Subtest: macos-sudoers-edit: schema
+ok 346 - macos-sudoers-edit: schema
+  ---
+  duration_ms: 0.1124
+  ...
+# Subtest: macos-sudoers-edit: examples behave
+not ok 347 - macos-sudoers-edit: examples behave
+  ---
+  duration_ms: 0.5811
+  location: 'I:\\Devops\\Docker_Jani\\cmdguard\\tests\\rules.test.js:42:5'
+  failureType: 'testCodeFailure'
+  error: `should MATCH: "sudo sed -i '' 's/^%admin/%admin/' /etc/sudoers"`
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (I:\Devops\Docker_Jani\cmdguard\tests\rules.test.js:46:16)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: macos-sudoers-edit: fast on adversarial input (ReDoS guard)
+ok 348 - macos-sudoers-edit: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 37.3508
+  ...
+# Subtest: network.json: is a non-empty array
+ok 349 - network.json: is a non-empty array
+  ---
+  duration_ms: 0.096
+  ...
+# Subtest: network-reverse-shell: schema
+ok 350 - network-reverse-shell: schema
+  ---
+  duration_ms: 0.0898
+  ...
+# Subtest: network-reverse-shell: examples behave
+ok 351 - network-reverse-shell: examples behave
+  ---
+  duration_ms: 0.4798
+  ...
+# Subtest: network-reverse-shell: fast on adversarial input (ReDoS guard)
+ok 352 - network-reverse-shell: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8115
+  ...
+# Subtest: network-base64-to-shell: schema
+ok 353 - network-base64-to-shell: schema
+  ---
+  duration_ms: 0.1007
+  ...
+# Subtest: network-base64-to-shell: examples behave
+ok 354 - network-base64-to-shell: examples behave
+  ---
+  duration_ms: 0.4388
+  ...
+# Subtest: network-base64-to-shell: fast on adversarial input (ReDoS guard)
+ok 355 - network-base64-to-shell: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9942
+  ...
+# Subtest: network-eval-remote: schema
+ok 356 - network-eval-remote: schema
+  ---
+  duration_ms: 0.0912
+  ...
+# Subtest: network-eval-remote: examples behave
+ok 357 - network-eval-remote: examples behave
+  ---
+  duration_ms: 0.2165
+  ...
+# Subtest: network-eval-remote: fast on adversarial input (ReDoS guard)
+ok 358 - network-eval-remote: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.4212
+  ...
+# Subtest: network-insecure-tls: schema
+ok 359 - network-insecure-tls: schema
+  ---
+  duration_ms: 0.101
+  ...
+# Subtest: network-insecure-tls: examples behave
+ok 360 - network-insecure-tls: examples behave
+  ---
+  duration_ms: 0.2656
+  ...
+# Subtest: network-insecure-tls: fast on adversarial input (ReDoS guard)
+ok 361 - network-insecure-tls: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.391
+  ...
+# Subtest: network-ssh-no-host-check: schema
+ok 362 - network-ssh-no-host-check: schema
+  ---
+  duration_ms: 0.1095
+  ...
+# Subtest: network-ssh-no-host-check: examples behave
+ok 363 - network-ssh-no-host-check: examples behave
+  ---
+  duration_ms: 0.2039
+  ...
+# Subtest: network-ssh-no-host-check: fast on adversarial input (ReDoS guard)
+ok 364 - network-ssh-no-host-check: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9334
+  ...
+# Subtest: secrets.json: is a non-empty array
+ok 365 - secrets.json: is a non-empty array
+  ---
+  duration_ms: 0.0588
+  ...
+# Subtest: secrets-password-flag: schema
+ok 366 - secrets-password-flag: schema
+  ---
+  duration_ms: 0.076
+  ...
+# Subtest: secrets-password-flag: examples behave
+ok 367 - secrets-password-flag: examples behave
+  ---
+  duration_ms: 0.2847
+  ...
+# Subtest: secrets-password-flag: fast on adversarial input (ReDoS guard)
+ok 368 - secrets-password-flag: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9006
+  ...
+# Subtest: secrets-literal-env-secret: schema
+ok 369 - secrets-literal-env-secret: schema
+  ---
+  duration_ms: 0.1117
+  ...
+# Subtest: secrets-literal-env-secret: examples behave
+ok 370 - secrets-literal-env-secret: examples behave
+  ---
+  duration_ms: 0.3777
+  ...
+# Subtest: secrets-literal-env-secret: fast on adversarial input (ReDoS guard)
+ok 371 - secrets-literal-env-secret: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.2476
+  ...
+# Subtest: secrets-mysql-inline-password: schema
+ok 372 - secrets-mysql-inline-password: schema
+  ---
+  duration_ms: 0.1085
+  ...
+# Subtest: secrets-mysql-inline-password: examples behave
+ok 373 - secrets-mysql-inline-password: examples behave
+  ---
+  duration_ms: 0.2605
+  ...
+# Subtest: secrets-mysql-inline-password: fast on adversarial input (ReDoS guard)
+ok 374 - secrets-mysql-inline-password: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7172
+  ...
+# Subtest: secrets-private-key-block: schema
+ok 375 - secrets-private-key-block: schema
+  ---
+  duration_ms: 0.0904
+  ...
+# Subtest: secrets-private-key-block: examples behave
+ok 376 - secrets-private-key-block: examples behave
+  ---
+  duration_ms: 0.1917
+  ...
+# Subtest: secrets-private-key-block: fast on adversarial input (ReDoS guard)
+ok 377 - secrets-private-key-block: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.1847
+  ...
+# Subtest: windows.json: is a non-empty array
+ok 378 - windows.json: is a non-empty array
+  ---
+  duration_ms: 0.0629
+  ...
+# Subtest: windows-remove-item-root: schema
+ok 379 - windows-remove-item-root: schema
+  ---
+  duration_ms: 0.0861
+  ...
+# Subtest: windows-remove-item-root: examples behave
+ok 380 - windows-remove-item-root: examples behave
+  ---
+  duration_ms: 0.2513
+  ...
+# Subtest: windows-remove-item-root: fast on adversarial input (ReDoS guard)
+ok 381 - windows-remove-item-root: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8845
+  ...
+# Subtest: windows-rd-del-root: schema
+ok 382 - windows-rd-del-root: schema
+  ---
+  duration_ms: 0.0966
+  ...
+# Subtest: windows-rd-del-root: examples behave
+ok 383 - windows-rd-del-root: examples behave
+  ---
+  duration_ms: 0.2893
+  ...
+# Subtest: windows-rd-del-root: fast on adversarial input (ReDoS guard)
+ok 384 - windows-rd-del-root: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.9483
+  ...
+# Subtest: windows-format-drive: schema
+ok 385 - windows-format-drive: schema
+  ---
+  duration_ms: 0.1088
+  ...
+# Subtest: windows-format-drive: examples behave
+ok 386 - windows-format-drive: examples behave
+  ---
+  duration_ms: 0.2287
+  ...
+# Subtest: windows-format-drive: fast on adversarial input (ReDoS guard)
+ok 387 - windows-format-drive: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7557
+  ...
+# Subtest: windows-execution-policy: schema
+ok 388 - windows-execution-policy: schema
+  ---
+  duration_ms: 0.091
+  ...
+# Subtest: windows-execution-policy: examples behave
+ok 389 - windows-execution-policy: examples behave
+  ---
+  duration_ms: 0.2697
+  ...
+# Subtest: windows-execution-policy: fast on adversarial input (ReDoS guard)
+ok 390 - windows-execution-policy: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.8892
+  ...
+# Subtest: windows-iex-remote: schema
+ok 391 - windows-iex-remote: schema
+  ---
+  duration_ms: 0.1262
+  ...
+# Subtest: windows-iex-remote: examples behave
+ok 392 - windows-iex-remote: examples behave
+  ---
+  duration_ms: 0.5917
+  ...
+# Subtest: windows-iex-remote: fast on adversarial input (ReDoS guard)
+ok 393 - windows-iex-remote: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.3814
+  ...
+# Subtest: windows-disable-defender-firewall: schema
+ok 394 - windows-disable-defender-firewall: schema
+  ---
+  duration_ms: 0.1132
+  ...
+# Subtest: windows-disable-defender-firewall: examples behave
+ok 395 - windows-disable-defender-firewall: examples behave
+  ---
+  duration_ms: 0.3969
+  ...
+# Subtest: windows-disable-defender-firewall: fast on adversarial input (ReDoS guard)
+ok 396 - windows-disable-defender-firewall: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7539
+  ...
+# Subtest: windows-powershell-remove-recursive-system: schema
+ok 397 - windows-powershell-remove-recursive-system: schema
+  ---
+  duration_ms: 0.1055
+  ...
+# Subtest: windows-powershell-remove-recursive-system: examples behave
+ok 398 - windows-powershell-remove-recursive-system: examples behave
+  ---
+  duration_ms: 0.4099
+  ...
+# Subtest: windows-powershell-remove-recursive-system: fast on adversarial input (ReDoS guard)
+ok 399 - windows-powershell-remove-recursive-system: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9013
+  ...
+# Subtest: windows-powershell-iex-downloadstring: schema
+ok 400 - windows-powershell-iex-downloadstring: schema
+  ---
+  duration_ms: 0.0998
+  ...
+# Subtest: windows-powershell-iex-downloadstring: examples behave
+ok 401 - windows-powershell-iex-downloadstring: examples behave
+  ---
+  duration_ms: 0.3698
+  ...
+# Subtest: windows-powershell-iex-downloadstring: fast on adversarial input (ReDoS guard)
+ok 402 - windows-powershell-iex-downloadstring: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.1015
+  ...
+# Subtest: windows-powershell-start-process-admin: schema
+ok 403 - windows-powershell-start-process-admin: schema
+  ---
+  duration_ms: 0.1298
+  ...
+# Subtest: windows-powershell-start-process-admin: examples behave
+ok 404 - windows-powershell-start-process-admin: examples behave
+  ---
+  duration_ms: 0.2709
+  ...
+# Subtest: windows-powershell-start-process-admin: fast on adversarial input (ReDoS guard)
+ok 405 - windows-powershell-start-process-admin: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.6331
+  ...
+# Subtest: windows-powershell-registry-modify-critical: schema
+ok 406 - windows-powershell-registry-modify-critical: schema
+  ---
+  duration_ms: 0.0933
+  ...
+# Subtest: windows-powershell-registry-modify-critical: examples behave
+ok 407 - windows-powershell-registry-modify-critical: examples behave
+  ---
+  duration_ms: 0.4446
+  ...
+# Subtest: windows-powershell-registry-modify-critical: fast on adversarial input (ReDoS guard)
+ok 408 - windows-powershell-registry-modify-critical: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9753
+  ...
+# Subtest: windows-powershell-service-stop-critical: schema
+ok 409 - windows-powershell-service-stop-critical: schema
+  ---
+  duration_ms: 0.1152
+  ...
+# Subtest: windows-powershell-service-stop-critical: examples behave
+ok 410 - windows-powershell-service-stop-critical: examples behave
+  ---
+  duration_ms: 0.6444
+  ...
+# Subtest: windows-powershell-service-stop-critical: fast on adversarial input (ReDoS guard)
+ok 411 - windows-powershell-service-stop-critical: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.7985
+  ...
+# Subtest: windows-powershell-bypass-amsi: schema
+ok 412 - windows-powershell-bypass-amsi: schema
+  ---
+  duration_ms: 0.0878
+  ...
+# Subtest: windows-powershell-bypass-amsi: examples behave
+ok 413 - windows-powershell-bypass-amsi: examples behave
+  ---
+  duration_ms: 0.2025
+  ...
+# Subtest: windows-powershell-bypass-amsi: fast on adversarial input (ReDoS guard)
+ok 414 - windows-powershell-bypass-amsi: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 33.9877
+  ...
+# Subtest: windows-powershell-encoded-command: schema
+ok 415 - windows-powershell-encoded-command: schema
+  ---
+  duration_ms: 0.0941
+  ...
+# Subtest: windows-powershell-encoded-command: examples behave
+ok 416 - windows-powershell-encoded-command: examples behave
+  ---
+  duration_ms: 0.288
+  ...
+# Subtest: windows-powershell-encoded-command: fast on adversarial input (ReDoS guard)
+ok 417 - windows-powershell-encoded-command: fast on adversarial input (ReDoS guard)
+  ---
+  duration_ms: 34.2346
+  ...
+# Subtest: bundle: src/rules.bundle.js is up to date (run `npm run build`)
+ok 418 - bundle: src/rules.bundle.js is up to date (run `npm run build`)
+  ---
+  duration_ms: 3.7594
+  ...
+1..418
+# tests 418
+# suites 0
+# pass 409
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5034.7179
