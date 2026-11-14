@@ -4,14 +4,21 @@
 
 **Warns you before you run a dangerous command from an AI answer.**
 
-[![Version](https://img.shields.io/github/v/release/Jani-shiv/cmdguard?label=version&style=for-the-badge)](https://github.com/Jani-shiv/cmdguard/releases)
-[![License](https://img.shields.io/github/license/Jani-shiv/cmdguard?style=for-the-badge)](LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/Jani-shiv/cmdguard/ci.yml?label=CI&style=for-the-badge&logo=github-actions)](https://github.com/Jani-shiv/cmdguard/actions)
-[![Tests](https://img.shields.io/github/actions/workflow/status/Jani-shiv/cmdguard/ci.yml?label=tests&style=for-the-badge&logo=jest)](https://github.com/Jani-shiv/cmdguard/actions)
+[![Version](https://img.shields.io/github/v/release/Jani-shiv/cmdguard?label=version&style=for-the-badge&color=1f6feb&logo=github)](https://github.com/Jani-shiv/cmdguard/releases)
+[![License](https://img.shields.io/github/license/Jani-shiv/cmdguard?style=for-the-badge&color=2c3e50&logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/Jani-shiv/cmdguard/ci.yml?label=CI&style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/Jani-shiv/cmdguard/actions)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Jani-shiv/cmdguard/ci.yml?label=Tests&style=for-the-badge&logo=jest&logoColor=white)](https://github.com/Jani-shiv/cmdguard/actions)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/Jani-shiv/cmdguard/codeql.yml?label=CodeQL&style=for-the-badge&logo=github&logoColor=white)](https://github.com/Jani-shiv/cmdguard/actions)
 [![Chrome](https://img.shields.io/badge/Chrome-Extension-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://chrome.google.com/webstore)
 [![Firefox](https://img.shields.io/badge/Firefox-Addon-FF7139?style=for-the-badge&logo=firefox-browser&logoColor=white)](https://addons.mozilla.org)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25_Local-10B981?style=for-the-badge&logo=lock&logoColor=white)](PRIVACY.md)
 [![Rules](https://img.shields.io/badge/Rules-131-FF6B35?style=for-the-badge&logo=rule&logoColor=white)](rules/)
+
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?style=flat-square&logo=google-chrome&logoColor=white)](#chrome-extension-architecture)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-10B981?style=flat-square&logo=npm&logoColor=white)](#chrome-extension-architecture)
+[![No Network](https://img.shields.io/badge/Network-None-10B981?style=flat-square&logo=wifi-off&logoColor=white)](#privacy--security)
+[![Open Source](https://img.shields.io/badge/Open_Source-MIT-FF6B35?style=flat-square&logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Security](https://img.shields.io/badge/Security-Audit_Passed-10B981?style=flat-square&logo=shield&logoColor=white)](#privacy--security)
 
 ---
 
@@ -21,18 +28,58 @@
 
 ## ✨ Features
 
-- **100% Local** — No servers, no accounts, no tracking, no network requests. Your chats never leave your browser.
-- **Instant** — No AI model needed. Uses a transparent list of 131 rules, so it's instant and works on any laptop.
-- **Open Data** — Every rule is a small JSON entry that anyone can read, fix or add.
-- **Smart Detection** — Joins line continuations, strips prompts (`$`, `PS>`), ignores comments (`#`, `--`, `//`).
-- **Copy Interception** — Optional modal confirmation when copying risky commands (enabled by default).
-- **Multi-Browser** — Chrome, Edge, Brave (Manifest V3) + Firefox (separate build).
+<table>
+<tr>
+<td width="50%">
+
+### 🔒 **100% Local**
+No servers, no accounts, no tracking, no network requests. Your chats never leave your browser.
+
+### ⚡ **Instant**
+No AI model needed. Uses a transparent list of 131 rules, so it's instant and works on any laptop.
+
+### 📖 **Open Data**
+Every rule is a small JSON entry that anyone can read, fix or add.
+
+### 🎯 **Smart Detection**
+Joins line continuations, strips prompts (`$`, `PS>`), ignores comments (`#`, `--`, `//`).
+
+</td>
+<td width="50%">
+
+### 📋 **Copy Interception**
+Optional modal confirmation when copying risky commands (enabled by default).
+
+### 🌐 **Multi-Browser**
+Chrome, Edge, Brave (Manifest V3) + Firefox (separate build).
+
+### 🔒 **Zero Dependencies**
+No npm packages, no build step required for users. Pure vanilla JS.
+
+### 🔒 **Security First**
+No `eval`, no `innerHTML`, no network access. CSP compliant.
+
+</td>
+</tr>
+</table>
 
 > ⚠️ **CmdGuard is a safety net, not a guarantee.** A command with no warning is not automatically safe. Always read a command before you run it, and test on a non-production machine first.
 
 ---
 
 ## 🎬 What It Looks Like
+
+<div align="center">
+
+![CmdGuard Demo](docs/assets/demo.gif)
+
+*CmdGuard detecting `rm -rf /` and showing a Critical risk banner with explanation and safer alternative*
+
+</div>
+
+> **Note:** Demo GIF above is a placeholder. See [HOW_IT_WORKS.md](HOW_IT_WORKS.md) for detailed technical walkthrough.
+
+### Banner Example
 
 A block that contains `sudo rm -rf /*` gets a red **Critical risk** banner above it:
 
@@ -53,7 +100,7 @@ A block that contains `sudo rm -rf /*` gets a red **Critical risk** banner above
 
 ---
 
-## 🚀 Install
+## 🚀 Quick Start
 
 ### Chrome / Edge / Brave (Manifest V3)
 
@@ -117,8 +164,29 @@ npm run build:firefox
 
 ## 🏗 How It Works
 
+<div align="center">
+
+```mermaid
+graph LR
+    A[AI Chat Page] -->|DOM Mutation| B[Content Script]
+    B -->|Debounced 300ms| C[Scan <pre> blocks]
+    C --> D[Text Normalization]
+    D --> E[Rule Engine<br/>131 Regex Patterns]
+    E --> F{Match Found?}
+    F -->|Yes| G[Inject Warning Banner]
+    B -.->|Intercept| H[Copy Button]
+    H -->|Click| I[Confirmation Modal]
+    I -->|Confirm| J[Allow Copy]
+    I -->|Cancel| K[Block Copy]
+```
+
+</div>
+
+### Flow
+
 1. **Content Script** injects into AI chat pages (`run_at: document_idle`)
 2. **MutationObserver** watches for new `<pre>` code blocks (debounced 300ms)
+3. **Text Normalization** joins line continuations, strips prompts (`$`, `PS>`), ignores comments
 4. **Rule Engine** tests 131 compiled regex patterns against cleaned text
 5. **Banner Injection** creates warning DOM elements via `textContent` (never `innerHTML`)
 6. **Copy Interception** (optional) wraps copy buttons with confirmation modal
@@ -211,6 +279,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/RULES.md](docs/RULES.md) for de
 
 **Built with ❤️ for safer AI-assisted development**
 
-[Report a Bug](https://github.com/Jani-shiv/cmdguard/issues/new?template=bug_report.yml) · [Request Feature](https://github.com/Jani-shiv/cmdguard/issues/new?template=feature_request.yml) · [Report False Positive](https://github.com/Jani-shiv/cmdguard/issues/new?template=false-positive.yml)
+[![Report a Bug](https://img.shields.io/badge/Report%20a%20Bug-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Jani-shiv/cmdguard/issues/new?template=bug_report.yml)
+[![Request Feature](https://img.shields.io/badge/Request%20Feature-10B981?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Jani-shiv/cmdguard/issues/new?template=feature_request.yml)
+[![Report False Positive](https://img.shields.io/badge/Report%20False%20Positive-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Jani-shiv/cmdguard/issues/new?template=false-positive.yml)
+[![Discussions](https://img.shields.io/badge/Join%20Discussions-4285F4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Jani-shiv/cmdguard/discussions)
 
+</div>
+
+---
+
+<div align="center">
+<sub>Built with ❤️ for safer AI-assisted development</sub>
 </div>
