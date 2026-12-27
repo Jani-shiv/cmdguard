@@ -36,6 +36,16 @@
         "helm list --all-namespaces",
         "helm uninstall specific-release --namespace production"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Namespace ki saari Helm releases uninstall karta hai",
+        "explain": "Us namespace ki saari releases hat jayengi, saari applications band ho sakti hain."
+      },
+      "gu": {
+        "title": "Namespace ni badhi Helm releases uninstall kare chhe",
+        "explain": "E namespace ni badhi releases nikli jashe, badhi applications bandh thai shake chhe."
+      }
     }
   },
   {
@@ -150,6 +160,16 @@
         "helm rollback my-release 1",
         "helm history my-release"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Revision 0 par rollback (release delete)",
+        "explain": "Revision 0 par rollback matlab release poori delete, uninstall jaisa hi hai."
+      },
+      "gu": {
+        "title": "Revision 0 par rollback (release delete)",
+        "explain": "Revision 0 par rollback etle release aakhi delete, uninstall jevu j chhe."
+      }
     }
   },
   {

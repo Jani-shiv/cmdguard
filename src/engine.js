@@ -63,7 +63,9 @@
    * Scan text and return findings, highest severity first.
    * @param {string} text            code block text
    * @param {object[]} compiledRules result of compileRules()
-   * @param {{minSeverity?: string}} [opts]
+   * @param {{minSeverity?: string, lang?: string}} [opts]
+   *        lang: 'en' (default), 'hi' or 'gu' — uses rule.i18n[lang]
+   *        title/explain when present, falls back to English.
    */
   function scan(text, compiledRules, opts) {
     const min = SEVERITY_ORDER[(opts && opts.minSeverity) || 'low'] || 1;
@@ -85,12 +87,13 @@
         }
       }
       if (hit !== null && !found.has(rule.id)) {
+        const loc = (opts && opts.lang && rule.i18n && rule.i18n[opts.lang]) || {};
         found.set(rule.id, {
           id: rule.id,
-          title: rule.title,
+          title: loc.title || rule.title,
           severity: rule.severity,
           category: rule.category,
-          explain: rule.explain,
+          explain: loc.explain || rule.explain,
           safer: rule.safer || null,
           snippet: snippet(hit),
         });

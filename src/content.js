@@ -13,7 +13,7 @@
   const REPO_URL = 'https://github.com/Jani-shiv/cmdguard';
   const MAX_BLOCK_CHARS = 20000;
   const DEBOUNCE_MS = 300;
-  const DEFAULTS = { enabled: true, minSeverity: 'medium', interceptCopy: true };
+  const DEFAULTS = { enabled: true, minSeverity: 'medium', interceptCopy: true, lang: (navigator.language || 'en').slice(0, 2) };
 
   const engine = self.CmdGuardEngine;
   if (!engine || !Array.isArray(self.CMDGUARD_RULES)) return;
@@ -206,21 +206,21 @@
 
     const prev = blockState.get(pre);
     const bannerAlive = !prev || !prev.banner || prev.banner.isConnected;
-    if (prev && prev.text === text && prev.min === settings.minSeverity && bannerAlive) return;
+    if (prev && prev.text === text && prev.min === settings.minSeverity && prev.lang === settings.lang && bannerAlive) return;
 
-    const findings = engine.scan(text, rules, { minSeverity: settings.minSeverity });
+    const findings = engine.scan(text, rules, { minSeverity: settings.minSeverity, lang: settings.lang });
     if (prev && prev.banner && prev.banner.parentNode) prev.banner.parentNode.removeChild(prev.banner);
 
     if (!findings.length || !pre.parentNode) {
       pre.classList.remove('cmdguard-flagged');
-      blockState.set(pre, { text, min: settings.minSeverity, banner: null });
+      blockState.set(pre, { text, min: settings.minSeverity, lang: settings.lang, banner: null });
       return;
     }
 
     const banner = buildBanner(findings);
     pre.parentNode.insertBefore(banner, pre);
     pre.classList.add('cmdguard-flagged');
-    blockState.set(pre, { text, min: settings.minSeverity, banner, findings });
+    blockState.set(pre, { text, min: settings.minSeverity, lang: settings.lang, banner, findings });
 
     attachCopyInterceptor(pre, findings);
   }

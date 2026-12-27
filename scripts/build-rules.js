@@ -40,6 +40,7 @@ function buildBundle() {
       if (r.scope) out.scope = r.scope;
       out.explain = r.explain;
       if (r.safer) out.safer = r.safer;
+      if (r.i18n) out.i18n = r.i18n;
       all.push(out);
     }
   }

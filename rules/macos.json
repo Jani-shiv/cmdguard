@@ -21,6 +21,16 @@
         "rm notes.txt",
         "rm -r node_modules"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Root ya home directory recursive delete",
+        "explain": "Poora filesystem ya home directory delete ho jayega. Undo nahi hai."
+      },
+      "gu": {
+        "title": "Root athava home directory recursive delete",
+        "explain": "Aakhu filesystem athava home directory delete thai jashe. Undo nathi."
+      }
     }
   },
   {
@@ -42,6 +52,16 @@
         "diskutil info /dev/disk2",
         "diskutil apfs list"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "diskutil se disk/partition erase",
+        "explain": "Us disk ka saara data mit jayega. Wapas nahi aayega."
+      },
+      "gu": {
+        "title": "diskutil thi disk/partition erase",
+        "explain": "E disk no badho data bhunsai jashe. Pachho nahi aave."
+      }
     }
   },
   {
@@ -62,6 +82,16 @@
         "diskutil ap list",
         "diskutil info /dev/disk2"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "diskutil se disk partition",
+        "explain": "Disk repartition karne se uska saara data khatm ho jata hai."
+      },
+      "gu": {
+        "title": "diskutil thi disk partition",
+        "explain": "Disk repartition karvathi eno badho data khatam thai jay chhe."
+      }
     }
   },
   {
@@ -83,6 +113,16 @@
         "dd if=/dev/disk1 of=backup.img",
         "dd if=/dev/zero of=/dev/null count=1"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "dd se disk par raw data",
+        "explain": "Target disk poori overwrite ho jayegi. Galat device = galat drive khatm."
+      },
+      "gu": {
+        "title": "dd thi disk par raw data",
+        "explain": "Target disk aakhi overwrite thai jashe. Khotu device = khoti drive khatam."
+      }
     }
   },
   {
@@ -104,6 +144,16 @@
         "sudo rm -rf ./build",
         "brew uninstall bad-package"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "macOS system directories recursive delete",
+        "explain": "System directories delete karne se macOS boot hona band ho sakta hai."
+      },
+      "gu": {
+        "title": "macOS system directories recursive delete",
+        "explain": "System directories delete karvathi macOS boot thavanu bandh thai shake chhe."
+      }
     }
   },
   {
@@ -125,6 +175,16 @@
         "diskutil repairPermissions /",
         "chmod 755 ./script.sh"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "macOS system paths par recursive permission change",
+        "explain": "System directories par recursive chmod SIP aur code signing tod deta hai."
+      },
+      "gu": {
+        "title": "macOS system paths par recursive permission change",
+        "explain": "System directories par recursive chmod SIP ane code signing todi nakhe chhe."
+      }
     }
   },
   {
@@ -146,6 +206,16 @@
         "csrutil enable",
         "csrutil authenticated-root status"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "System Integrity Protection (SIP) band karta hai",
+        "explain": "SIP band karne se malware se bachane wali suraksha hat jati hai. Sirf kuch der ke liye band karo, turant wapas chalu karo."
+      },
+      "gu": {
+        "title": "System Integrity Protection (SIP) bandh kare chhe",
+        "explain": "SIP bandh karvathi malware thi bachavti suraksha nikli jay chhe. Fakt thodi var mate bandh karo, tarat pachhu chalu karo."
+      }
     }
   },
   {
@@ -286,6 +356,16 @@
         "diskutil eject /Volumes/BackupDrive",
         "rm -rf ./local-backup/*"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Mounted volumes delete karta hai",
+        "explain": "/Volumes se seedha delete karne se external drive ka data khatm ho sakta hai."
+      },
+      "gu": {
+        "title": "Mounted volumes delete kare chhe",
+        "explain": "/Volumes mathi sidhu delete karvathi external drive no data khatam thai shake chhe."
+      }
     }
   },
   {

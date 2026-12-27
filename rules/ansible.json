@@ -104,6 +104,16 @@
         "openssh_keypair: path=/home/user/.ssh/id_rsa type=ed25519",
         "authorized_key: user=user key='{{ ssh_public_key }}'"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "SSH private keys deploy karta hai",
+        "explain": "Private SSH keys server par copy karne se wo expose ho jati hain. Keys target par hi banao ya secrets manager se inject karo."
+      },
+      "gu": {
+        "title": "SSH private keys deploy kare chhe",
+        "explain": "Private SSH keys server par copy karvathi expose thai jay chhe. Keys target par j banavo athava secrets manager thi inject karo."
+      }
     }
   },
   {
