@@ -262,7 +262,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/RULES.md](docs/RULES.md) for de
 - [x] Copy button interception with confirmation modal
 - [x] Firefox build
 - [x] Ansible, Helm, PowerShell, macOS, PostgreSQL rule packs
-- [ ] Rule translations (Hindi, Gujarati, Spanish, etc.)
+- [x] Rule translations — Hindi + Gujarati for all critical rules (popup language picker, auto-detects browser language)
+- [ ] Rule translations for high/medium rules + Spanish
 - [ ] ESLint + TypeScript migration
 - [ ] Automated release workflow
 - [ ] Chrome Web Store publication

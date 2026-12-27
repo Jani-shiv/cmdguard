@@ -293,6 +293,16 @@
         "COPY (SELECT * FROM users) TO '/tmp/export.csv' CSV;",
         "\\copy users FROM '/tmp/data.csv' CSV"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "PostgreSQL me COPY PROGRAM use karta hai",
+        "explain": "COPY PROGRAM database user ke roop me shell command chalata hai — matlab koi bhi command chal sakti hai. Bahut bada security risk hai."
+      },
+      "gu": {
+        "title": "PostgreSQL ma COPY PROGRAM vapre chhe",
+        "explain": "COPY PROGRAM database user tarike shell command chalave chhe — etle koi pan command chali shake. Bahu moto security risk chhe."
+      }
     }
   },
   {
@@ -337,6 +347,16 @@
         "pg_lsclusters",
         "pg_ctlcluster 14 main stop"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "pg_dropcluster se PostgreSQL cluster drop karta hai",
+        "explain": "Poora PostgreSQL cluster (data, config, logs) delete ho jata hai. Saare databases khatm."
+      },
+      "gu": {
+        "title": "pg_dropcluster thi PostgreSQL cluster drop kare chhe",
+        "explain": "Aakho PostgreSQL cluster (data, config, logs) delete thai jay chhe. Badha databases khatam."
+      }
     }
   },
   {

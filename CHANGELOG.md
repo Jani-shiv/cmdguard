@@ -2,6 +2,13 @@
 
 All notable changes are listed here. Format based on Keep a Changelog; versions follow Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+- Hindi (Hinglish) and Gujarati (Roman) translations for all 26 critical rules.
+  Pick the warning language in the popup; defaults to your browser language,
+  falls back to English for untranslated rules.
+
 ## [0.2.0] - 2026-11-14
 
 ### Added

@@ -16,6 +16,16 @@
         "Remove-Item -Recurse -Force .\\build",
         "Remove-Item C:\\temp\\old -Recurse"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Poori drive recursive delete",
+        "explain": "Drive ka sab kuch delete ho jayega."
+      },
+      "gu": {
+        "title": "Aakhi drive recursive delete",
+        "explain": "Drive nu badhu delete thai jashe."
+      }
     }
   },
   {
@@ -36,6 +46,16 @@
         "rd /s /q build",
         "del /q C:\\temp\\x.log"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Poori drive delete (cmd)",
+        "explain": "Drive ka sab kuch delete ho jayega."
+      },
+      "gu": {
+        "title": "Aakhi drive delete (cmd)",
+        "explain": "Drive nu badhu delete thai jashe."
+      }
     }
   },
   {
@@ -56,6 +76,16 @@
         "git format-patch -1",
         "clang-format -i main.c"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Drive format karta hai",
+        "explain": "Drive ka saara data mit jayega."
+      },
+      "gu": {
+        "title": "Drive format kare chhe",
+        "explain": "Drive no badho data bhunsai jashe."
+      }
     }
   },
   {
@@ -140,6 +170,16 @@
         "Remove-Item C:\\temp\\old -Recurse",
         "Remove-Item -Recurse C:\\MyApp\\bin"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "PowerShell se system paths recursive delete",
+        "explain": "Critical system folders delete karne se OS toot sakta hai."
+      },
+      "gu": {
+        "title": "PowerShell thi system paths recursive delete",
+        "explain": "Critical system folders delete karvathi OS tuti shake chhe."
+      }
     }
   },
   {
@@ -239,6 +279,16 @@
         "Get-Process",
         "Write-Host 'Hello World'"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "PowerShell AMSI bypass ki koshish",
+        "explain": "AMSI (antimalware scan) band karne ki koshish hai — ye ek core security feature hai."
+      },
+      "gu": {
+        "title": "PowerShell AMSI bypass no prayas",
+        "explain": "AMSI (antimalware scan) bandh karvano prayas chhe — aa ek core security feature chhe."
+      }
     }
   },
   {

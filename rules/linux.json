@@ -23,6 +23,16 @@
         "rm -r node_modules",
         "rm -rf ~/projects/old"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "/ ya home folder recursive delete",
+        "explain": "Poora system ya tumhara poora home directory delete ho jayega. Undo nahi hai."
+      },
+      "gu": {
+        "title": "/ athava home folder recursive delete",
+        "explain": "Aakhu system athava tamaru aakhu home directory delete thai jashe. Undo nathi."
+      }
     }
   },
   {
@@ -44,6 +54,16 @@
         "rm -rf /opt/myapp/build",
         "rm -rf ./etc"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Core system folder recursive delete",
+        "explain": "Core system directory hatane se machine boot ya login hi nahi hogi."
+      },
+      "gu": {
+        "title": "Core system folder recursive delete",
+        "explain": "Core system directory kadhvathi machine boot ke login j nahi thay."
+      }
     }
   },
   {
@@ -106,6 +126,16 @@
         "chown -R me:me /home/me/app",
         "chmod -R u+rwX /srv/data/"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "/ par recursive permission change",
+        "explain": "Poore filesystem par permissions/owners badalne se system files aur sudo toot jayega."
+      },
+      "gu": {
+        "title": "/ par recursive permission change",
+        "explain": "Aakha filesystem par permissions/owners badalvathi system files ane sudo tuti jashe."
+      }
     }
   },
   {
@@ -151,6 +181,16 @@
         "dd if=/dev/sda of=backup.img",
         "dd if=/dev/zero of=/dev/null count=1"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Disk par seedha raw data likhta hai",
+        "explain": "Target disk poori overwrite ho jayegi. Galat device naam = galat drive khatm."
+      },
+      "gu": {
+        "title": "Disk par sidho raw data lakhe chhe",
+        "explain": "Target disk aakhi overwrite thai jashe. Khotu device naam = khoti drive khatam."
+      }
     }
   },
   {
@@ -171,6 +211,16 @@
         "mkfs.ext4 disk.img",
         "mkfs.ext4 -F ./disk.img"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Disk ya partition format karta hai",
+        "explain": "Format karne se us device ka sab kuch mit jata hai."
+      },
+      "gu": {
+        "title": "Disk athava partition format kare chhe",
+        "explain": "Format karvathi e device nu badhu bhunsai jay chhe."
+      }
     }
   },
   {
@@ -212,6 +262,16 @@
         "ls > /dev/stderr",
         "echo ok > ./out.txt"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Output raw disk par redirect karta hai",
+        "explain": "Disk device par seedha likhne se uska data aur partition table overwrite ho jata hai."
+      },
+      "gu": {
+        "title": "Output raw disk par redirect kare chhe",
+        "explain": "Disk device par sidhu lakhvathi eno data ane partition table overwrite thai jay chhe."
+      }
     }
   },
   {
@@ -230,6 +290,16 @@
         "echo hello",
         "ls -la"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Fork bomb",
+        "explain": "Bina limit processes shuru karta hai jab tak machine freeze na ho jaye."
+      },
+      "gu": {
+        "title": "Fork bomb",
+        "explain": "Limit vagar processes chalu kare chhe jya sudhi machine freeze na thai jay."
+      }
     }
   },
   {

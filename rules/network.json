@@ -15,6 +15,16 @@
         "nc -zv example.com 443",
         "ncat -l 8080"
       ]
+    },
+    "i18n": {
+      "hi": {
+        "title": "Reverse shell lagta hai",
+        "explain": "Ye pattern remote machine ko tumhare shell ka control deta hai. Asli kaam me iski zaroorat lagbhag kabhi nahi padti."
+      },
+      "gu": {
+        "title": "Reverse shell lage chhe",
+        "explain": "Aa pattern remote machine ne tamara shell nu control aape chhe. Sachha kaam ma eni jarur lagbhag kyarey padti nathi."
+      }
     }
   },
   {

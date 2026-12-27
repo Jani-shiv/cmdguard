@@ -88,3 +88,23 @@ test('typical safe developer snippets produce no findings', () => {
     assert.deepEqual(ids(text), [], `false positive on: ${text}`);
   }
 });
+
+test('lang hi/gu localizes critical findings, falls back to English', () => {
+  const hi = engine.scan('sudo rm -rf /', allRules, { lang: 'hi' });
+  assert.match(hi[0].explain, /Undo nahi hai/);
+  const gu = engine.scan('sudo rm -rf /', allRules, { lang: 'gu' });
+  assert.match(gu[0].explain, /Undo nathi/);
+  const en = engine.scan('sudo rm -rf /', allRules, { lang: 'fr' });
+  assert.match(en[0].explain, /no undo/i);
+});
+
+test('every critical rule has hi and gu translations', () => {
+  const { loadRuleFiles } = require('../scripts/build-rules.js');
+  for (const { rules } of loadRuleFiles()) {
+    for (const r of rules) {
+      if (r.severity !== 'critical') continue;
+      assert.ok(r.i18n && r.i18n.hi && r.i18n.hi.explain, r.id + ' missing hi');
+      assert.ok(r.i18n && r.i18n.gu && r.i18n.gu.explain, r.id + ' missing gu');
+    }
+  }
+});
